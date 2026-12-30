@@ -1,0 +1,63 @@
+{
+  "bot_config": {
+    "bot_name": "SRHU Concierge",
+    "subtitle": "Ask me anything about studying here.",
+    "welcome_message": "Hello! I'm the SRHU Concierge. Ask me anything about programmes, admissions, fees or campus life at Swami Rama Himalayan University.",
+    "fallback_message": "I'm sorry, I couldn't find an answer to that. Could you try choosing one of the topics below?",
+    "footer_text": "Powered by SRHU Concierge"
+  },
+  "categories": [
+    {
+      "domain": "programmes",
+      "qa_pairs": [
+        { "question": "Which B.Tech specialisations do you offer?" },
+        { "question": "What can I study after 12th with PCB?" },
+        { "question": "How many MBBS seats are there?" },
+        { "question": "What is the eligibility for B.Sc. Nursing?" }
+      ]
+    },
+    {
+      "domain": "admissions",
+      "qa_pairs": [
+        { "question": "How do I apply for 2027?" },
+        { "question": "Which courses need NEET?" },
+        { "question": "How does MBA admission work?" },
+        { "question": "How do I apply for a PhD?" }
+      ]
+    },
+    {
+      "domain": "fees",
+      "qa_pairs": [
+        { "question": "What are the fees for B.Tech CSE?" },
+        { "question": "What does the MBA cost?" },
+        { "question": "How much is the hostel?" },
+        { "question": "What scholarships are available?" }
+      ]
+    },
+    {
+      "domain": "placements",
+      "qa_pairs": [
+        { "question": "What is the average package?" },
+        { "question": "Which companies recruit from SRHU?" },
+        { "question": "Do you help with internships?" }
+      ]
+    },
+    {
+      "domain": "campus",
+      "qa_pairs": [
+        { "question": "What is hostel life like?" },
+        { "question": "What facilities are on campus?" },
+        { "question": "What events are coming up?" },
+        { "question": "How do I reach the campus?" }
+      ]
+    },
+    {
+      "domain": "why",
+      "qa_pairs": [
+        { "question": "Is SRHU recognised by UGC and NAAC?" },
+        { "question": "What is SRHU's NIRF rank?" },
+        { "question": "What research facilities do students get?" }
+      ]
+    }
+  ]
+}
