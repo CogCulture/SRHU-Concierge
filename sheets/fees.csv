@@ -1,0 +1,425 @@
+school,programme,duration,fee_head,frequency,category,amount_inr,status,source_url,copied_on
+School of Science & Technology,B.Tech. Computer Science & Engineering,4 Years,Tuition Fee,Per Semester,General,"1,05,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,B.Tech. Electronics & Communication Engineering (ECE),4 Years,Tuition Fee,Per Semester,General,"1,00,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,B.Des. Animation & VFX / Game Design,4 Years,Tuition Fee,Per Semester,General,"1,00,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,BCA- Bachelor of Computer Applications,3 Years,Tuition Fee,Per Semester,General,"40,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,B.Sc. Data Science,3 Years,Tuition Fee,Per Semester,General,"40,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,"B.Sc. Animation, VFX & Gaming",3 Years,Tuition Fee,Per Semester,General,"40,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,MCA - Master of Computer Applications,2 Years,Tuition Fee,Per Semester,General,"55,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,M.Tech. Computer Science & Engineering (CSE),2 Years,Tuition Fee,Per Semester,General,"55,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,B.Tech. Computer Science & Engineering,4 Years,Examination Fee,Per Semester,General,"5,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,B.Tech. Electronics & Communication Engineering (ECE),4 Years,Examination Fee,Per Semester,General,"5,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,B.Des. Animation & VFX / Game Design,4 Years,Examination Fee,Per Semester,General,"5,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,BCA- Bachelor of Computer Applications,3 Years,Examination Fee,Per Semester,General,"5,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,B.Sc. Data Science,3 Years,Examination Fee,Per Semester,General,"5,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,"B.Sc. Animation, VFX & Gaming",3 Years,Examination Fee,Per Semester,General,"5,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,MCA - Master of Computer Applications,2 Years,Examination Fee,Per Semester,General,"7,500",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,M.Tech. Computer Science & Engineering (CSE),2 Years,Examination Fee,Per Semester,General,"7,500",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,B.Tech. Computer Science & Engineering,4 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,B.Tech. Electronics & Communication Engineering (ECE),4 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,B.Des. Animation & VFX / Game Design,4 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,BCA- Bachelor of Computer Applications,3 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,B.Sc. Data Science,3 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,"B.Sc. Animation, VFX & Gaming",3 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,MCA - Master of Computer Applications,2 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,M.Tech. Computer Science & Engineering (CSE),2 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,B.Tech. Computer Science & Engineering,4 Years,Admission Fee,One Time,General,"15,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,B.Tech. Electronics & Communication Engineering (ECE),4 Years,Admission Fee,One Time,General,"15,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,B.Des. Animation & VFX / Game Design,4 Years,Admission Fee,One Time,General,"15,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,BCA- Bachelor of Computer Applications,3 Years,Admission Fee,One Time,General,"15,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,B.Sc. Data Science,3 Years,Admission Fee,One Time,General,"15,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,"B.Sc. Animation, VFX & Gaming",3 Years,Admission Fee,One Time,General,"15,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,MCA - Master of Computer Applications,2 Years,Admission Fee,One Time,General,"15,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,M.Tech. Computer Science & Engineering (CSE),2 Years,Admission Fee,One Time,General,"15,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,B.Tech. Computer Science & Engineering,4 Years,Uniform & Sportswear Fee,One Time,General,"8,640",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,B.Tech. Electronics & Communication Engineering (ECE),4 Years,Uniform & Sportswear Fee,One Time,General,"8,640",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,B.Des. Animation & VFX / Game Design,4 Years,Uniform & Sportswear Fee,One Time,General,"8,640",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,BCA- Bachelor of Computer Applications,3 Years,Uniform & Sportswear Fee,One Time,General,"8,640",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,B.Sc. Data Science,3 Years,Uniform & Sportswear Fee,One Time,General,"8,640",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,"B.Sc. Animation, VFX & Gaming",3 Years,Uniform & Sportswear Fee,One Time,General,"8,640",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,MCA - Master of Computer Applications,2 Years,Uniform & Sportswear Fee,One Time,General,"8,640",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,M.Tech. Computer Science & Engineering (CSE),2 Years,Uniform & Sportswear Fee,One Time,General,"8,640",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,B.Tech. Computer Science & Engineering,4 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"25,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,B.Tech. Electronics & Communication Engineering (ECE),4 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"25,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,B.Des. Animation & VFX / Game Design,4 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"25,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,BCA- Bachelor of Computer Applications,3 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"25,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,B.Sc. Data Science,3 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"25,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,"B.Sc. Animation, VFX & Gaming",3 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"25,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,MCA - Master of Computer Applications,2 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"25,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,M.Tech. Computer Science & Engineering (CSE),2 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"25,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,B.Tech. Computer Science & Engineering,4 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,B.Tech. Electronics & Communication Engineering (ECE),4 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,B.Des. Animation & VFX / Game Design,4 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,BCA- Bachelor of Computer Applications,3 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,B.Sc. Data Science,3 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,"B.Sc. Animation, VFX & Gaming",3 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,MCA - Master of Computer Applications,2 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,M.Tech. Computer Science & Engineering (CSE),2 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,B.Tech. Computer Science & Engineering,4 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,B.Tech. Electronics & Communication Engineering (ECE),4 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,B.Des. Animation & VFX / Game Design,4 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,BCA- Bachelor of Computer Applications,3 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,B.Sc. Data Science,3 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,"B.Sc. Animation, VFX & Gaming",3 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,MCA - Master of Computer Applications,2 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,M.Tech. Computer Science & Engineering (CSE),2 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,B.Tech. Computer Science & Engineering,4 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,B.Tech. Electronics & Communication Engineering (ECE),4 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,B.Des. Animation & VFX / Game Design,4 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,BCA- Bachelor of Computer Applications,3 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,B.Sc. Data Science,3 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,"B.Sc. Animation, VFX & Gaming",3 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,MCA - Master of Computer Applications,2 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Science & Technology,M.Tech. Computer Science & Engineering (CSE),2 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/school-of-science-technology/,30 December 2026
+School of Management Studies,BBA,3 Years,Tuition Fee,Per Semester,General,"80,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,BBA (Hons.) / BBA (Hons. with Research),4 Years,Tuition Fee,Per Semester,General,"80,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,B.Com,3 Years,Tuition Fee,Per Semester,General,"80,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,B.Com (Hons.) / B.Com. (Hons. with Research),4 Years,Tuition Fee,Per Semester,General,"80,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,BBA (Tourism & Wellness Management),4 Years,Tuition Fee,Per Semester,General,"1,00,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,MBA,2 Years,Tuition Fee,Per Semester,General,"1,75,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,BBA,3 Years,Examination Fee,Per Semester,General,"5,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,BBA (Hons.) / BBA (Hons. with Research),4 Years,Examination Fee,Per Semester,General,"5,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,B.Com,3 Years,Examination Fee,Per Semester,General,"5,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,B.Com (Hons.) / B.Com. (Hons. with Research),4 Years,Examination Fee,Per Semester,General,"5,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,BBA (Tourism & Wellness Management),4 Years,Examination Fee,Per Semester,General,"5,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,MBA,2 Years,Examination Fee,Per Semester,General,"7,500",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,BBA,3 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,BBA (Hons.) / BBA (Hons. with Research),4 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,B.Com,3 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,B.Com (Hons.) / B.Com. (Hons. with Research),4 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,BBA (Tourism & Wellness Management),4 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,MBA,2 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,BBA,3 Years,Admission Fee,One Time,General,"15,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,BBA (Hons.) / BBA (Hons. with Research),4 Years,Admission Fee,One Time,General,"15,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,B.Com,3 Years,Admission Fee,One Time,General,"15,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,B.Com (Hons.) / B.Com. (Hons. with Research),4 Years,Admission Fee,One Time,General,"15,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,BBA (Tourism & Wellness Management),4 Years,Admission Fee,One Time,General,"15,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,MBA,2 Years,Admission Fee,One Time,General,"25,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,BBA,3 Years,Uniform & Sportswear Fee,One Time,General,"8,640",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,BBA (Hons.) / BBA (Hons. with Research),4 Years,Uniform & Sportswear Fee,One Time,General,"8,640",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,B.Com,3 Years,Uniform & Sportswear Fee,One Time,General,"8,640",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,B.Com (Hons.) / B.Com. (Hons. with Research),4 Years,Uniform & Sportswear Fee,One Time,General,"8,640",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,BBA (Tourism & Wellness Management),4 Years,Uniform & Sportswear Fee,One Time,General,"8,640",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,MBA,2 Years,Uniform & Sportswear Fee,One Time,General,"8,640",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,BBA,3 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"25,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,BBA (Hons.) / BBA (Hons. with Research),4 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"25,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,B.Com,3 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"25,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,B.Com (Hons.) / B.Com. (Hons. with Research),4 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"25,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,BBA (Tourism & Wellness Management),4 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"25,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,MBA,2 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"25,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,BBA,3 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,BBA (Hons.) / BBA (Hons. with Research),4 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,B.Com,3 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,B.Com (Hons.) / B.Com. (Hons. with Research),4 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,BBA (Tourism & Wellness Management),4 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,MBA,2 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,BBA,3 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,BBA (Hons.) / BBA (Hons. with Research),4 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,B.Com,3 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,B.Com (Hons.) / B.Com. (Hons. with Research),4 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,BBA (Tourism & Wellness Management),4 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,MBA,2 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,BBA,3 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,BBA (Hons.) / BBA (Hons. with Research),4 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,B.Com,3 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,B.Com (Hons.) / B.Com. (Hons. with Research),4 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,BBA (Tourism & Wellness Management),4 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Management Studies,MBA,2 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/school-of-management-studies/,30 December 2026
+School of Biosciences,B.Sc. Microbiology,3 Years,Tuition Fee,Per Semester,General,"40,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,B.Sc. Biotechnology,3 Years,Tuition Fee,Per Semester,General,"40,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,B.Sc. Food Science & Technology,3 Years,Tuition Fee,Per Semester,General,"40,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Microbiology,2 Years,Tuition Fee,Per Semester,General,"50,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Biochemistry,2 Years,Tuition Fee,Per Semester,General,"50,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Biotechnology,2 Years,Tuition Fee,Per Semester,General,"50,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Environmental Sciences,2 Years,Tuition Fee,Per Semester,General,"50,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Pharmaceutical Chemistry,5 Years,Tuition Fee,Per Semester,General,"50,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,B.Sc. Microbiology,3 Years,Examination Fee,Per Semester,General,"5,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,B.Sc. Biotechnology,3 Years,Examination Fee,Per Semester,General,"5,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,B.Sc. Food Science & Technology,3 Years,Examination Fee,Per Semester,General,"5,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Microbiology,2 Years,Examination Fee,Per Semester,General,"7,500",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Biochemistry,2 Years,Examination Fee,Per Semester,General,"7,500",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Biotechnology,2 Years,Examination Fee,Per Semester,General,"7,500",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Environmental Sciences,2 Years,Examination Fee,Per Semester,General,"7,500",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Pharmaceutical Chemistry,5 Years,Examination Fee,Per Semester,General,"7,500",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,B.Sc. Microbiology,3 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,B.Sc. Biotechnology,3 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,B.Sc. Food Science & Technology,3 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Microbiology,2 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Biochemistry,2 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Biotechnology,2 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Environmental Sciences,2 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Pharmaceutical Chemistry,5 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,B.Sc. Microbiology,3 Years,Admission Fee,One Time,General,"15,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,B.Sc. Biotechnology,3 Years,Admission Fee,One Time,General,"15,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,B.Sc. Food Science & Technology,3 Years,Admission Fee,One Time,General,"15,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Microbiology,2 Years,Admission Fee,One Time,General,"25,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Biochemistry,2 Years,Admission Fee,One Time,General,"25,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Biotechnology,2 Years,Admission Fee,One Time,General,"25,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Environmental Sciences,2 Years,Admission Fee,One Time,General,"25,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Pharmaceutical Chemistry,5 Years,Admission Fee,One Time,General,"25,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,B.Sc. Microbiology,3 Years,Uniform & Sportswear Fee,One Time,General,"8,640",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,B.Sc. Biotechnology,3 Years,Uniform & Sportswear Fee,One Time,General,"8,640",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,B.Sc. Food Science & Technology,3 Years,Uniform & Sportswear Fee,One Time,General,"8,640",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Microbiology,2 Years,Uniform & Sportswear Fee,One Time,General,"8,640",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Biochemistry,2 Years,Uniform & Sportswear Fee,One Time,General,"8,640",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Biotechnology,2 Years,Uniform & Sportswear Fee,One Time,General,"8,640",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Environmental Sciences,2 Years,Uniform & Sportswear Fee,One Time,General,"8,640",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Pharmaceutical Chemistry,5 Years,Uniform & Sportswear Fee,One Time,General,"8,640",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,B.Sc. Microbiology,3 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"25,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,B.Sc. Biotechnology,3 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"25,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,B.Sc. Food Science & Technology,3 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"25,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Microbiology,2 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"25,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Biochemistry,2 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"25,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Biotechnology,2 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"25,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Environmental Sciences,2 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"25,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Pharmaceutical Chemistry,5 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"25,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,B.Sc. Microbiology,3 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,B.Sc. Biotechnology,3 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,B.Sc. Food Science & Technology,3 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Microbiology,2 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Biochemistry,2 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Biotechnology,2 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Environmental Sciences,2 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Pharmaceutical Chemistry,5 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,B.Sc. Microbiology,3 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,B.Sc. Biotechnology,3 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,B.Sc. Food Science & Technology,3 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Microbiology,2 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Biochemistry,2 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Biotechnology,2 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Environmental Sciences,2 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Pharmaceutical Chemistry,5 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,B.Sc. Microbiology,3 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,B.Sc. Biotechnology,3 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,B.Sc. Food Science & Technology,3 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Microbiology,2 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Biochemistry,2 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Biotechnology,2 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Environmental Sciences,2 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Biosciences,M.Sc. Pharmaceutical Chemistry,5 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/school-of-biosciences/,30 December 2026
+School of Pharmaceutical Sciences,B.Pharm,4 Years,Tuition Fee,Per Semester,General,"71,500",ok,https://srhu.edu.in/school-of-pharmaceutical-sciences/,30 December 2026
+School of Pharmaceutical Sciences,B.Pharm,4 Years,Examination Fee,Per Semester,General,"5,000",ok,https://srhu.edu.in/school-of-pharmaceutical-sciences/,30 December 2026
+School of Pharmaceutical Sciences,B.Pharm,4 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/school-of-pharmaceutical-sciences/,30 December 2026
+School of Pharmaceutical Sciences,B.Pharm,4 Years,Admission Fee,One Time,General,"15,000",ok,https://srhu.edu.in/school-of-pharmaceutical-sciences/,30 December 2026
+School of Pharmaceutical Sciences,B.Pharm,4 Years,Uniform & Sportswear Fee,One Time,General,"9,240",ok,https://srhu.edu.in/school-of-pharmaceutical-sciences/,30 December 2026
+School of Pharmaceutical Sciences,B.Pharm,4 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"25,000",ok,https://srhu.edu.in/school-of-pharmaceutical-sciences/,30 December 2026
+School of Pharmaceutical Sciences,B.Pharm,4 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/school-of-pharmaceutical-sciences/,30 December 2026
+School of Pharmaceutical Sciences,B.Pharm,4 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/school-of-pharmaceutical-sciences/,30 December 2026
+School of Pharmaceutical Sciences,B.Pharm,4 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/school-of-pharmaceutical-sciences/,30 December 2026
+School of Yoga Sciences,B.Sc. Yoga Science & Holistic Health,3 Years,Tuition Fee,Per Semester,General,"22,000",ok,https://srhu.edu.in/school-of-yoga-science/,30 December 2026
+School of Yoga Sciences,M.Sc. Yoga Science & Holistic Health,2 Years,Tuition Fee,Per Semester,General,"17,000",ok,https://srhu.edu.in/school-of-yoga-science/,30 December 2026
+School of Yoga Sciences,M.Sc. Yoga Therapy,2 Years,Tuition Fee,Per Semester,General,"22,000",ok,https://srhu.edu.in/school-of-yoga-science/,30 December 2026
+School of Yoga Sciences,B.Sc. Yoga Science & Holistic Health,3 Years,Examination Fee,Per Semester,General,"5,000",ok,https://srhu.edu.in/school-of-yoga-science/,30 December 2026
+School of Yoga Sciences,M.Sc. Yoga Science & Holistic Health,2 Years,Examination Fee,Per Semester,General,"7,500",ok,https://srhu.edu.in/school-of-yoga-science/,30 December 2026
+School of Yoga Sciences,M.Sc. Yoga Therapy,2 Years,Examination Fee,Per Semester,General,"7,500",ok,https://srhu.edu.in/school-of-yoga-science/,30 December 2026
+School of Yoga Sciences,B.Sc. Yoga Science & Holistic Health,3 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/school-of-yoga-science/,30 December 2026
+School of Yoga Sciences,M.Sc. Yoga Science & Holistic Health,2 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/school-of-yoga-science/,30 December 2026
+School of Yoga Sciences,M.Sc. Yoga Therapy,2 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/school-of-yoga-science/,30 December 2026
+School of Yoga Sciences,B.Sc. Yoga Science & Holistic Health,3 Years,Admission Fee,One Time,General,"15,000",ok,https://srhu.edu.in/school-of-yoga-science/,30 December 2026
+School of Yoga Sciences,M.Sc. Yoga Science & Holistic Health,2 Years,Admission Fee,One Time,General,"25,000",ok,https://srhu.edu.in/school-of-yoga-science/,30 December 2026
+School of Yoga Sciences,M.Sc. Yoga Therapy,2 Years,Admission Fee,One Time,General,"25,000",ok,https://srhu.edu.in/school-of-yoga-science/,30 December 2026
+School of Yoga Sciences,B.Sc. Yoga Science & Holistic Health,3 Years,Uniform & Sportswear Fee,One Time,General,"3,240",ok,https://srhu.edu.in/school-of-yoga-science/,30 December 2026
+School of Yoga Sciences,M.Sc. Yoga Science & Holistic Health,2 Years,Uniform & Sportswear Fee,One Time,General,"3,240",ok,https://srhu.edu.in/school-of-yoga-science/,30 December 2026
+School of Yoga Sciences,M.Sc. Yoga Therapy,2 Years,Uniform & Sportswear Fee,One Time,General,"3,240",ok,https://srhu.edu.in/school-of-yoga-science/,30 December 2026
+School of Yoga Sciences,B.Sc. Yoga Science & Holistic Health,3 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"15,000",ok,https://srhu.edu.in/school-of-yoga-science/,30 December 2026
+School of Yoga Sciences,M.Sc. Yoga Science & Holistic Health,2 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"20,000",ok,https://srhu.edu.in/school-of-yoga-science/,30 December 2026
+School of Yoga Sciences,M.Sc. Yoga Therapy,2 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"20,000",ok,https://srhu.edu.in/school-of-yoga-science/,30 December 2026
+School of Yoga Sciences,B.Sc. Yoga Science & Holistic Health,3 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/school-of-yoga-science/,30 December 2026
+School of Yoga Sciences,M.Sc. Yoga Science & Holistic Health,2 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/school-of-yoga-science/,30 December 2026
+School of Yoga Sciences,M.Sc. Yoga Therapy,2 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/school-of-yoga-science/,30 December 2026
+School of Yoga Sciences,B.Sc. Yoga Science & Holistic Health,3 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/school-of-yoga-science/,30 December 2026
+School of Yoga Sciences,M.Sc. Yoga Science & Holistic Health,2 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/school-of-yoga-science/,30 December 2026
+School of Yoga Sciences,M.Sc. Yoga Therapy,2 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/school-of-yoga-science/,30 December 2026
+School of Yoga Sciences,B.Sc. Yoga Science & Holistic Health,3 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/school-of-yoga-science/,30 December 2026
+School of Yoga Sciences,M.Sc. Yoga Science & Holistic Health,2 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/school-of-yoga-science/,30 December 2026
+School of Yoga Sciences,M.Sc. Yoga Therapy,2 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/school-of-yoga-science/,30 December 2026
+Himalayan College of Nursing,B.Sc. Nursing,4 Years,Tuition Fee,Per Semester,General,"1,60,000",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,P.B.B.Sc. Nursing,2 Years,Tuition Fee,Per Semester,General,"1,10,000",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,M.SC. Nursing,2 Years,Tuition Fee,Per Semester,General,"2,00,000",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,Nurse Practitioner in Critical Care (NPCC),2 Years,Tuition Fee,Per Semester,General,"2,00,000",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,Fellowship Nursing,1 Years,Tuition Fee,Per Semester,General,"75,000",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,B.Sc. Nursing,4 Years,Examination Fee,Per Semester,General,"30,000",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,P.B.B.Sc. Nursing,2 Years,Examination Fee,Per Semester,General,"15,000",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,M.SC. Nursing,2 Years,Examination Fee,Per Semester,General,"15,000",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,Nurse Practitioner in Critical Care (NPCC),2 Years,Examination Fee,Per Semester,General,"15,000",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,Fellowship Nursing,1 Years,Examination Fee,Per Semester,General,"6,000",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,B.Sc. Nursing,4 Years,Enrollment Fee,One Time,General,"2,000",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,P.B.B.Sc. Nursing,2 Years,Enrollment Fee,One Time,General,"2,000",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,M.SC. Nursing,2 Years,Enrollment Fee,One Time,General,"2,000",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,Nurse Practitioner in Critical Care (NPCC),2 Years,Enrollment Fee,One Time,General,"2,000",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,Fellowship Nursing,1 Years,Enrollment Fee,One Time,General,"2,000",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,B.Sc. Nursing,4 Years,Admission Fee,One Time,General,"25,000",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,P.B.B.Sc. Nursing,2 Years,Admission Fee,One Time,General,"25,000",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,M.SC. Nursing,2 Years,Admission Fee,One Time,General,"25,000",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,Nurse Practitioner in Critical Care (NPCC),2 Years,Admission Fee,One Time,General,"25,000",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,Fellowship Nursing,1 Years,Admission Fee,One Time,General,"10,000",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,B.Sc. Nursing,4 Years,Uniform & Sportswear Fee,One Time,General,"3,240",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,P.B.B.Sc. Nursing,2 Years,Uniform & Sportswear Fee,One Time,General,"3,240",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,M.SC. Nursing,2 Years,Uniform & Sportswear Fee,One Time,General,"3,240",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,Nurse Practitioner in Critical Care (NPCC),2 Years,Uniform & Sportswear Fee,One Time,General,"3,240",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,B.Sc. Nursing,4 Years,Refundable Security (to be refunded after completion of Program),One Time,General,"25,000",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,P.B.B.Sc. Nursing,2 Years,Refundable Security (to be refunded after completion of Program),One Time,General,"25,000",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,M.SC. Nursing,2 Years,Refundable Security (to be refunded after completion of Program),One Time,General,"25,000",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,Nurse Practitioner in Critical Care (NPCC),2 Years,Refundable Security (to be refunded after completion of Program),One Time,General,"25,000",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,Fellowship Nursing,1 Years,Refundable Security (to be refunded after completion of Program),One Time,General,"10,000",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,B.Sc. Nursing,4 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,P.B.B.Sc. Nursing,2 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,M.SC. Nursing,2 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,Nurse Practitioner in Critical Care (NPCC),2 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,Fellowship Nursing,1 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,B.Sc. Nursing,4 Years,Convocation Fee,One Time,General,"5,000",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,P.B.B.Sc. Nursing,2 Years,Convocation Fee,One Time,General,"5,000",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,M.SC. Nursing,2 Years,Convocation Fee,One Time,General,"5,000",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,Nurse Practitioner in Critical Care (NPCC),2 Years,Convocation Fee,One Time,General,"5,000",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,Fellowship Nursing,1 Years,Convocation Fee,One Time,General,"5,000",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,B.Sc. Nursing,4 Years,Hostel Fee,Per Semester,General,"54,000",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,P.B.B.Sc. Nursing,2 Years,Hostel Fee,Per Semester,General,"54,000",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,M.SC. Nursing,2 Years,Hostel Fee,Per Semester,General,"54,000",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,Nurse Practitioner in Critical Care (NPCC),2 Years,Hostel Fee,Per Semester,General,"54,000",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Himalayan College of Nursing,Fellowship Nursing,1 Years,Hostel Fee,Per Semester,General,"54,000",conflict,https://srhu.edu.in/himalayan-college-of-nursing/,30 December 2026
+Allied Healthcare (HIMS),B.PT,4 Years,Tuition Fee,Per Semester,General,"90,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.MLS,4 Years,Tuition Fee,Per Semester,General,"50,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.MRIT,3 Years,Tuition Fee,Per Semester,General,"50,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.RTT,4 Years,Tuition Fee,Per Semester,General,"50,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.AOTT,4 Years,Tuition Fee,Per Semester,General,"50,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.Optom.,4 Years,Tuition Fee,Per Semester,General,"50,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),BASLP,2 Years,Tuition Fee,Per Semester,General,"90,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),M.PT,2 Years,Tuition Fee,Per Semester,General,"1,40,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),M.MLS,2 Years,Tuition Fee,Per Semester,General,"80,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.PT,4 Years,Examination Fee,Per Semester,General,"15,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.MLS,4 Years,Examination Fee,Per Semester,General,"15,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.MRIT,3 Years,Examination Fee,Per Semester,General,"15,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.RTT,4 Years,Examination Fee,Per Semester,General,"15,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.AOTT,4 Years,Examination Fee,Per Semester,General,"15,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.Optom.,4 Years,Examination Fee,Per Semester,General,"15,500",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),BASLP,2 Years,Examination Fee,Per Semester,General,"15,500",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),M.PT,2 Years,Examination Fee,Per Semester,General,"15,500",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),M.MLS,2 Years,Examination Fee,Per Semester,General,"15,500",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.PT,4 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.MLS,4 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.MRIT,3 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.RTT,4 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.AOTT,4 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.Optom.,4 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),BASLP,2 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),M.PT,2 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),M.MLS,2 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.PT,4 Years,Admission Fee,One Time,General,"25,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.MLS,4 Years,Admission Fee,One Time,General,"25,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.MRIT,3 Years,Admission Fee,One Time,General,"25,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.RTT,4 Years,Admission Fee,One Time,General,"25,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.AOTT,4 Years,Admission Fee,One Time,General,"25,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.Optom.,4 Years,Admission Fee,One Time,General,"25,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),BASLP,2 Years,Admission Fee,One Time,General,"25,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),M.PT,2 Years,Admission Fee,One Time,General,"25,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),M.MLS,2 Years,Admission Fee,One Time,General,"25,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.PT,4 Years,Uniform & Sportswear Fee,One Time,General,"5,040",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.MLS,4 Years,Uniform & Sportswear Fee,One Time,General,"5,040",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.MRIT,3 Years,Uniform & Sportswear Fee,One Time,General,"5,040",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.RTT,4 Years,Uniform & Sportswear Fee,One Time,General,"5,040",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.AOTT,4 Years,Uniform & Sportswear Fee,One Time,General,"5,040",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.Optom.,4 Years,Uniform & Sportswear Fee,One Time,General,"5,040",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),BASLP,2 Years,Uniform & Sportswear Fee,One Time,General,"5,040",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),M.PT,2 Years,Uniform & Sportswear Fee,One Time,General,"5,040",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),M.MLS,2 Years,Uniform & Sportswear Fee,One Time,General,"8,640",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.PT,4 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"25,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.MLS,4 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"25,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.MRIT,3 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"25,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.RTT,4 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"25,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.AOTT,4 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"25,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.Optom.,4 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"25,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),BASLP,2 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"25,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),M.PT,2 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"25,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),M.MLS,2 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"25,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.PT,4 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.MLS,4 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.MRIT,3 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.RTT,4 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.AOTT,4 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.Optom.,4 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),BASLP,2 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),M.PT,2 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),M.MLS,2 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.PT,4 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.MLS,4 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.MRIT,3 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.RTT,4 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.AOTT,4 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.Optom.,4 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),BASLP,2 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),M.PT,2 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),M.MLS,2 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.PT,4 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.MLS,4 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.MRIT,3 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.RTT,4 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.AOTT,4 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),B.Optom.,4 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),BASLP,2 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),M.PT,2 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Allied Healthcare (HIMS),M.MLS,2 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/allied-healthcare-programs/,30 December 2026
+Centre for Library & Information Management,B.Lib. I.Sc.,1 Years,Tuition Fee,Per Semester,General,"14,000",ok,https://srhu.edu.in/centre-for-library-and-information-management/,30 December 2026
+Centre for Library & Information Management,M.Lib.I.Sc.,1 Years,Tuition Fee,Per Semester,General,"14,000",ok,https://srhu.edu.in/centre-for-library-and-information-management/,30 December 2026
+Centre for Library & Information Management,B.Lib. I.Sc.,1 Years,Examination Fee,Per Semester,General,"5,000",ok,https://srhu.edu.in/centre-for-library-and-information-management/,30 December 2026
+Centre for Library & Information Management,M.Lib.I.Sc.,1 Years,Examination Fee,Per Semester,General,"7,500",ok,https://srhu.edu.in/centre-for-library-and-information-management/,30 December 2026
+Centre for Library & Information Management,B.Lib. I.Sc.,1 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/centre-for-library-and-information-management/,30 December 2026
+Centre for Library & Information Management,M.Lib.I.Sc.,1 Years,Enrollment Fee,One Time,General,"2,000",ok,https://srhu.edu.in/centre-for-library-and-information-management/,30 December 2026
+Centre for Library & Information Management,B.Lib. I.Sc.,1 Years,Admission Fee,One Time,General,"10,000",ok,https://srhu.edu.in/centre-for-library-and-information-management/,30 December 2026
+Centre for Library & Information Management,M.Lib.I.Sc.,1 Years,Admission Fee,One Time,General,"10,000",ok,https://srhu.edu.in/centre-for-library-and-information-management/,30 December 2026
+Centre for Library & Information Management,B.Lib. I.Sc.,1 Years,Uniform & Sportswear Fee,One Time,General,"8,640",ok,https://srhu.edu.in/centre-for-library-and-information-management/,30 December 2026
+Centre for Library & Information Management,M.Lib.I.Sc.,1 Years,Uniform & Sportswear Fee,One Time,General,"8,640",ok,https://srhu.edu.in/centre-for-library-and-information-management/,30 December 2026
+Centre for Library & Information Management,B.Lib. I.Sc.,1 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"15,000",ok,https://srhu.edu.in/centre-for-library-and-information-management/,30 December 2026
+Centre for Library & Information Management,M.Lib.I.Sc.,1 Years,Refundable Security (to be refunded after completion of programme),One Time,General,"15,000",ok,https://srhu.edu.in/centre-for-library-and-information-management/,30 December 2026
+Centre for Library & Information Management,B.Lib. I.Sc.,1 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/centre-for-library-and-information-management/,30 December 2026
+Centre for Library & Information Management,M.Lib.I.Sc.,1 Years,Supplementary Exam Fee (if applicable),Per Course,General,"2,500",ok,https://srhu.edu.in/centre-for-library-and-information-management/,30 December 2026
+Centre for Library & Information Management,B.Lib. I.Sc.,1 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/centre-for-library-and-information-management/,30 December 2026
+Centre for Library & Information Management,M.Lib.I.Sc.,1 Years,Convocation Fee,One Time,General,"5,000",ok,https://srhu.edu.in/centre-for-library-and-information-management/,30 December 2026
+Centre for Library & Information Management,B.Lib. I.Sc.,1 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/centre-for-library-and-information-management/,30 December 2026
+Centre for Library & Information Management,M.Lib.I.Sc.,1 Years,Hostel Fee,Per Semester,General,"54,000",ok,https://srhu.edu.in/centre-for-library-and-information-management/,30 December 2026
+Himalayan Institute of Medical Sciences,M.Sc. Medical Physics,2 Years,Total Fee,Full programme,General,"5,27,640",ok,https://srhu.edu.in/admission-in-himalayan-institute-of-medical-sciences/,30 December 2026
+Himalayan Institute of Medical Sciences,M.Sc. Epidemiology,2 Years,Total Fee,Full programme,General,"3,07,640",ok,https://srhu.edu.in/admission-in-himalayan-institute-of-medical-sciences/,30 December 2026
+Himalayan Institute of Medical Sciences,Master of Clinical Research,2 Years,Total Fee,Full programme,General,"2,87,640",ok,https://srhu.edu.in/admission-in-himalayan-institute-of-medical-sciences/,30 December 2026
+Himalayan Institute of Medical Sciences,MHA,2 Years,Total Fee,Full programme,General,"3,17,640",ok,https://srhu.edu.in/admission-in-himalayan-institute-of-medical-sciences/,30 December 2026
+Himalayan Institute of Medical Sciences,MSW,2 Years,Total Fee,Full programme,General,"1,49,000",ok,https://srhu.edu.in/admission-in-himalayan-institute-of-medical-sciences/,30 December 2026
+Himalayan Institute of Medical Sciences,M.Sc. Statistics (Data Science & Health Analytics),2 Years,Total Fee,Full programme,General,"2,67,640",ok,https://srhu.edu.in/admission-in-himalayan-institute-of-medical-sciences/,30 December 2026
+School of Science & Technology,B.Tech. Computer Science & Engineering,4 Years,Total Tuition (computed),Full programme,8 semesters x per-semester tuition,"8,40,000",ok,,30 December 2026
+School of Science & Technology,B.Tech. Electronics & Communication Engineering (ECE),4 Years,Total Tuition (computed),Full programme,8 semesters x per-semester tuition,"8,00,000",ok,,30 December 2026
+School of Science & Technology,B.Des. Animation & VFX / Game Design,4 Years,Total Tuition (computed),Full programme,8 semesters x per-semester tuition,"8,00,000",ok,,30 December 2026
+School of Science & Technology,BCA- Bachelor of Computer Applications,3 Years,Total Tuition (computed),Full programme,6 semesters x per-semester tuition,"2,40,000",ok,,30 December 2026
+School of Science & Technology,B.Sc. Data Science,3 Years,Total Tuition (computed),Full programme,6 semesters x per-semester tuition,"2,40,000",ok,,30 December 2026
+School of Science & Technology,"B.Sc. Animation, VFX & Gaming",3 Years,Total Tuition (computed),Full programme,6 semesters x per-semester tuition,"2,40,000",ok,,30 December 2026
+School of Science & Technology,MCA - Master of Computer Applications,2 Years,Total Tuition (computed),Full programme,4 semesters x per-semester tuition,"2,20,000",ok,,30 December 2026
+School of Science & Technology,M.Tech. Computer Science & Engineering (CSE),2 Years,Total Tuition (computed),Full programme,4 semesters x per-semester tuition,"2,20,000",ok,,30 December 2026
+School of Management Studies,BBA,3 Years,Total Tuition (computed),Full programme,6 semesters x per-semester tuition,"4,80,000",ok,,30 December 2026
+School of Management Studies,BBA (Hons.) / BBA (Hons. with Research),4 Years,Total Tuition (computed),Full programme,8 semesters x per-semester tuition,"6,40,000",ok,,30 December 2026
+School of Management Studies,B.Com,3 Years,Total Tuition (computed),Full programme,6 semesters x per-semester tuition,"4,80,000",ok,,30 December 2026
+School of Management Studies,B.Com (Hons.) / B.Com. (Hons. with Research),4 Years,Total Tuition (computed),Full programme,8 semesters x per-semester tuition,"6,40,000",ok,,30 December 2026
+School of Management Studies,BBA (Tourism & Wellness Management),4 Years,Total Tuition (computed),Full programme,8 semesters x per-semester tuition,"8,00,000",ok,,30 December 2026
+School of Management Studies,MBA,2 Years,Total Tuition (computed),Full programme,4 semesters x per-semester tuition,"7,00,000",ok,,30 December 2026
+School of Biosciences,B.Sc. Microbiology,3 Years,Total Tuition (computed),Full programme,6 semesters x per-semester tuition,"2,40,000",ok,,30 December 2026
+School of Biosciences,B.Sc. Biotechnology,3 Years,Total Tuition (computed),Full programme,6 semesters x per-semester tuition,"2,40,000",ok,,30 December 2026
+School of Biosciences,B.Sc. Food Science & Technology,3 Years,Total Tuition (computed),Full programme,6 semesters x per-semester tuition,"2,40,000",ok,,30 December 2026
+School of Biosciences,M.Sc. Microbiology,2 Years,Total Tuition (computed),Full programme,4 semesters x per-semester tuition,"2,00,000",ok,,30 December 2026
+School of Biosciences,M.Sc. Biochemistry,2 Years,Total Tuition (computed),Full programme,4 semesters x per-semester tuition,"2,00,000",ok,,30 December 2026
+School of Biosciences,M.Sc. Biotechnology,2 Years,Total Tuition (computed),Full programme,4 semesters x per-semester tuition,"2,00,000",ok,,30 December 2026
+School of Biosciences,M.Sc. Environmental Sciences,2 Years,Total Tuition (computed),Full programme,4 semesters x per-semester tuition,"2,00,000",ok,,30 December 2026
+School of Pharmaceutical Sciences,B.Pharm,4 Years,Total Tuition (computed),Full programme,8 semesters x per-semester tuition,"5,72,000",ok,,30 December 2026
+School of Yoga Sciences,B.Sc. Yoga Science & Holistic Health,3 Years,Total Tuition (computed),Full programme,6 semesters x per-semester tuition,"1,32,000",ok,,30 December 2026
+School of Yoga Sciences,M.Sc. Yoga Science & Holistic Health,2 Years,Total Tuition (computed),Full programme,4 semesters x per-semester tuition,"68,000",ok,,30 December 2026
+School of Yoga Sciences,M.Sc. Yoga Therapy,2 Years,Total Tuition (computed),Full programme,4 semesters x per-semester tuition,"88,000",ok,,30 December 2026
+Allied Healthcare (HIMS),B.PT,4 Years,Total Tuition (computed),Full programme,8 semesters x per-semester tuition,"7,20,000",ok,,30 December 2026
+Allied Healthcare (HIMS),B.MLS,4 Years,Total Tuition (computed),Full programme,8 semesters x per-semester tuition,"4,00,000",ok,,30 December 2026
+Allied Healthcare (HIMS),B.MRIT,3 Years,Total Tuition (computed),Full programme,6 semesters x per-semester tuition,"3,00,000",ok,,30 December 2026
+Allied Healthcare (HIMS),B.RTT,4 Years,Total Tuition (computed),Full programme,8 semesters x per-semester tuition,"4,00,000",ok,,30 December 2026
+Allied Healthcare (HIMS),B.AOTT,4 Years,Total Tuition (computed),Full programme,8 semesters x per-semester tuition,"4,00,000",ok,,30 December 2026
+Allied Healthcare (HIMS),B.Optom.,4 Years,Total Tuition (computed),Full programme,8 semesters x per-semester tuition,"4,00,000",ok,,30 December 2026
+Allied Healthcare (HIMS),M.PT,2 Years,Total Tuition (computed),Full programme,4 semesters x per-semester tuition,"5,60,000",ok,,30 December 2026
+Allied Healthcare (HIMS),M.MLS,2 Years,Total Tuition (computed),Full programme,4 semesters x per-semester tuition,"3,20,000",ok,,30 December 2026
+,B.Lib. I.Sc.,1 Years,Total Tuition (computed),Full programme,2 semesters x per-semester tuition,"28,000",ok,,30 December 2026
+,M.Lib.I.Sc.,1 Years,Total Tuition (computed),Full programme,2 semesters x per-semester tuition,"28,000",ok,,30 December 2026
+Himalayan Institute of Medical Sciences,MBBS,,Tuition Fee,,,,not_published,,30 December 2026
+Himalayan Institute of Medical Sciences,MD / MS,,Tuition Fee,,,,not_published,,30 December 2026
+Himalayan Institute of Medical Sciences,DM / M.Ch.,,Tuition Fee,,,,not_published,,30 December 2026
+School of Pharmaceutical Sciences,Pharm.D.,,Tuition Fee,,,,not_published,,30 December 2026
+School of Pharmaceutical Sciences,M.Pharm.,,Tuition Fee,,,,not_published,,30 December 2026
+Allied Healthcare (HIMS),Professional Diploma in Clinical Psychology,,Tuition Fee,,,,not_published,,30 December 2026

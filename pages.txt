@@ -1,0 +1,44 @@
+# One page per line, in the form:  domain<space>url
+# domain is one of: programmes admissions fees placements campus why
+# Fee tables on any of these pages are pulled into sheets/fees_website.csv and
+# then removed from the saved page text. See get_website_text.py.
+
+# ── programmes (the seven schools + two centres; fee tables are read here too)
+programmes https://srhu.edu.in/school-of-science-technology/
+programmes https://srhu.edu.in/school-of-management-studies/
+programmes https://srhu.edu.in/school-of-biosciences/
+programmes https://srhu.edu.in/school-of-pharmaceutical-sciences/
+programmes https://srhu.edu.in/school-of-yoga-science/
+programmes https://srhu.edu.in/himalayan-college-of-nursing/
+programmes https://srhu.edu.in/allied-healthcare-programs/
+programmes https://srhu.edu.in/medical-sciences/
+programmes https://srhu.edu.in/centre-for-library-and-information-management/
+
+# ── admissions
+admissions https://srhu.edu.in/admission/
+admissions https://srhu.edu.in/admission-notices/
+admissions https://srhu.edu.in/ph-d-research/
+
+# ── fees (course pages with their own tables; school tables come in via programmes)
+fees https://srhu.edu.in/b-sc-nursing/
+fees https://srhu.edu.in/p-b-b-sc-nursing/
+fees https://srhu.edu.in/m-sc-nursing/
+fees https://srhu.edu.in/admission-in-himalayan-institute-of-medical-sciences/
+
+# ── placements
+placements https://srhu.edu.in/placements/
+
+# ── campus
+campus https://srhu.edu.in/campus-life/
+campus https://srhu.edu.in/wellbeing-at-srhu/
+campus https://srhu.edu.in/clubs-society/
+campus https://srhu.edu.in/what-next-at-srhu/
+campus https://srhu.edu.in/contact/
+
+# ── why SRHU
+why https://srhu.edu.in/awards-and-recognitions-2/
+why https://srhu.edu.in/collaborations/
+why https://srhu.edu.in/nirf/
+why https://srhu.edu.in/research-development-cell/
+why https://srhu.edu.in/central-research-facilities/
+why https://srhu.edu.in/acic-siic/
