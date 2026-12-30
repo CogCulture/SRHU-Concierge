@@ -304,12 +304,12 @@ def load_info(question: str, domains) -> str:
 
     core_and_sheets = "\n\n".join(parts)
 
-    # Choose a budget and gather knowledge text within what's left of it.
+    # A fee question (fees is the primary domain) needs only the sheets - the
+    # course name is used to pick the fee row, not to load a school's text.
     schools = matched_school_files(q)
-    pure_fee = fee_q and domains == ["fees"] and not schools
-    if pure_fee:
-        return core_and_sheets  # a fee question needs only the sheets
-    limit = LIMIT_FEE if fee_q and not schools else (LIMIT_SCHOOL if schools else LIMIT_ANY)
+    if fee_q and domains and domains[0] == "fees":
+        return core_and_sheets
+    limit = LIMIT_SCHOOL if schools else LIMIT_ANY
     room = max(0, limit - len(core_and_sheets) - 2)
 
     if schools:
