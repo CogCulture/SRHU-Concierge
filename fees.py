@@ -40,6 +40,31 @@ def fees_by_id() -> dict:
     return {r["programme_id"]: r for r in load_fees()}
 
 
+def _amount(row: dict, col: str) -> int:
+    return int(re.sub(r"[^\d]", "", row.get(col) or "") or 0)
+
+
+def validate_row(row: dict):
+    """(ok, reason). A hold/not_published row must carry no amount, and a priced
+    row's regular_total must equal tuition plus examination when both are given."""
+    priced_cols = ("tuition", "examination", "regular_total", "first_period_total", "programme_total")
+    has_amount = any(re.sub(r"[^\d]", "", row.get(c) or "") for c in priced_cols)
+    status = row.get("status")
+    if status in ("hold", "not_published") and has_amount:
+        return False, f"{row['programme_id']}: a {status} row carries an amount"
+    if status in ("verified", "single_source"):
+        t, e, r = _amount(row, "tuition"), _amount(row, "examination"), _amount(row, "regular_total")
+        if t and e and r and r != t + e:
+            return False, (f"{row['programme_id']}: regular_total {r} "
+                           f"!= tuition {t} + examination {e}")
+    return True, ""
+
+
+def validate_all() -> list:
+    """Problems found in fees.csv, for the startup log and tests. Empty is good."""
+    return [reason for row in load_fees() for ok, reason in [validate_row(row)] if not ok]
+
+
 def scholarships_by_id() -> dict:
     return {r["scholarship_id"]: r for r in load_scholarships()}
 
@@ -142,6 +167,16 @@ def render_fee(programme_id: str) -> str:
     name = row["programme"]
     status = row["status"]
     blocks = [f"**{name}**"]
+
+    # Strict guard: a row that fails validation never shows a number, whatever its
+    # status says. The problem is logged, not shown.
+    ok, reason = validate_row(row)
+    if not ok:
+        print("[fees] invalid row, showing fallback:", reason)
+        blocks.append("I can't give you a confirmed fee for this course right now. "
+                      + _admissions_line())
+        blocks.append(_call_button())
+        return "\n\n".join(blocks)
 
     if status in ("verified", "single_source"):
         period = row.get("billed_every") or "semester"

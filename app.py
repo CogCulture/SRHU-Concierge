@@ -22,6 +22,12 @@ import theme as T
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
+# Load fees.csv strictly at startup: log any row whose status and amounts
+# disagree (render_fee shows a safe fallback for those rows).
+import fees as _fees
+for _problem in _fees.validate_all():
+    print("[startup] fees.csv problem:", _problem)
+
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 # Page Config (must be first Streamlit call)
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
