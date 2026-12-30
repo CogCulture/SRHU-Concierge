@@ -310,7 +310,9 @@ def load_info(question: str, domains) -> str:
     if fee_q and domains and domains[0] == "fees":
         return core_and_sheets
     limit = LIMIT_SCHOOL if schools else LIMIT_ANY
-    room = max(0, limit - len(core_and_sheets) - 2)
+    # Leave room for the "\n\n=== KNOWLEDGE ===\n" header the knowledge block adds,
+    # so the whole context stays within the limit.
+    room = max(0, limit - len(core_and_sheets) - len("\n\n=== KNOWLEDGE ===\n"))
 
     if schools:
         knowledge = "\n\n".join(_read_file(fp) for fp in schools)

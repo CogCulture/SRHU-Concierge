@@ -75,6 +75,10 @@ class TestLoadsRightKnowledge(unittest.TestCase):
         self.assertLessEqual(len(school), qe.LIMIT_SCHOOL)
         anything = qe.load_info("Do you offer education loans?", [])
         self.assertLessEqual(len(anything), qe.LIMIT_ANY)
+        # A broad question that pulls a lot of knowledge still stays within the cap.
+        big = qe.load_info("When is the last date for the PhD entrance form?",
+                           ["admissions", "programmes"])
+        self.assertLessEqual(len(big), qe.LIMIT_ANY)
 
     def test_no_domain_question_is_not_empty(self):
         # "Is there a library?" matches no domain but must still pull knowledge.
