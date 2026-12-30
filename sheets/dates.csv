@@ -1,16 +1,16 @@
-event,date,status,source
-PhD application window (PhD EE Jan 2027),17 November 2026 - 03 January 2027,official,"Office Order 322, SRHU Registrar"
-PhD admit card download,12 January 2027,official,"Office Order 322, SRHU Registrar"
-PhD Entrance Examination,17 January 2027,official,"Office Order 322, SRHU Registrar"
-PhD answer keys uploaded,19 January 2027,official,"Office Order 322, SRHU Registrar"
-PhD entrance result declared,27 January 2027,official,"Office Order 322, SRHU Registrar"
-PhD personal interaction and interview,02 February 2027 - 13 February 2027,official,"Office Order 322, SRHU Registrar"
-PhD final result,19 February 2027,official,"Office Order 322, SRHU Registrar"
-PhD document verification and fee payment,24 February 2027,official,"Office Order 322, SRHU Registrar"
-PhD course work classes begin,First week of March 2027,official,"Office Order 322, SRHU Registrar"
-Odd semester teaching begins (2026-27),03 August 2026,official,Academic Calendar 2026-27
-Even semester begins (2026-27),04 January 2027,official,Academic Calendar 2026-27
-Odd semester end-theory examinations,07 December 2026 - 19 December 2026,official,Academic Calendar 2026-27
-Even semester end-theory examinations,17 May 2027 - 29 May 2027,official,Academic Calendar 2026-27
-Summer break (2026-27),07 June 2027 - 17 July 2027,official,Academic Calendar 2026-27
-Next academic session starts,19 July 2027,official,Academic Calendar 2026-27
+event,date,status,source,note
+PhD application window (PhD EE Jan 2027),17 November 2026 - 03 January 2027,official,"Office Order 322, SRHU Registrar","Apply at https://admissions.srhu.edu.in/ . Application fee Rs 1,500 plus transaction charges"
+PhD admit card download,12 January 2027,official,"Office Order 322, SRHU Registrar",
+PhD Entrance Examination,17 January 2027,official,"Office Order 322, SRHU Registrar",
+PhD answer keys uploaded,19 January 2027,official,"Office Order 322, SRHU Registrar",
+PhD entrance result declared,27 January 2027,official,"Office Order 322, SRHU Registrar",
+PhD personal interaction and interview,02 February 2027 - 13 February 2027,official,"Office Order 322, SRHU Registrar",
+PhD final result,19 February 2027,official,"Office Order 322, SRHU Registrar",
+PhD document verification and fee payment,24 February 2027,official,"Office Order 322, SRHU Registrar",
+PhD course work classes begin,First week of March 2027,official,"Office Order 322, SRHU Registrar",
+Odd semester teaching begins (2026-27),03 August 2026,official,Academic Calendar 2026-27,
+Even semester begins (2026-27),04 January 2027,official,Academic Calendar 2026-27,
+Odd semester end-theory examinations,07 December 2026 - 19 December 2026,corrected,Academic Calendar 2026-27,"The calendar prints the end date as 19/12/2027, which looks like a typing error"
+Even semester end-theory examinations,17 May 2027 - 29 May 2027,official,Academic Calendar 2026-27,
+Summer break (2026-27),07 June 2027 - 17 July 2027,official,Academic Calendar 2026-27,
+Next academic session starts,19 July 2027,official,Academic Calendar 2026-27,

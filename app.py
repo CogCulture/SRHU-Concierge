@@ -14,9 +14,10 @@ from qa_engine import (
     find_best_answer,
     get_bot_config,
     get_domain_questions,
+    check_limits,
     DEFAULT_FOLLOWUPS,
 )
-from config import PAGE_TITLE
+from config import PAGE_TITLE, MAX_QUESTION_CHARS
 import theme as T
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -1149,6 +1150,7 @@ def render_bottom_ask_bar():
                     placeholder="Ask the SRHU concierge",
                     label_visibility="collapsed",
                     key="ask_input",
+                    max_chars=MAX_QUESTION_CHARS,
                 )
                 submitted = st.form_submit_button(" ", key="ask_submit", width="content")
             if submitted and typed.strip():
@@ -1284,12 +1286,26 @@ with st.container(key="srhu_shell"):
                     user_query = st.session_state.messages[-1]["content"]
                     domain_hint = st.session_state.messages[-1].get("domain")
                     time.sleep(0.35)
-                    result = find_best_answer(user_query, st.session_state.messages[:-1], domain_hint)
+                    # Session guard: cap questions per session and question length.
+                    asked = sum(1 for m in st.session_state.messages[:-1] if m["role"] == "user")
+                    ok, limit_msg = check_limits(user_query, asked)
+                    if not ok:
+                        result = {"answer": limit_msg, "followups": DEFAULT_FOLLOWUPS,
+                                  "domain": domain_hint, "fee_ids": []}
+                    else:
+                        result = find_best_answer(user_query, st.session_state.messages[:-1], domain_hint)
+                    # Remember the resolved topic on the question, so a bare follow-up
+                    # ("what about MCA?") keeps it (item 5).
+                    if not st.session_state.messages[-1].get("domain") and result.get("domain"):
+                        st.session_state.messages[-1]["domain"] = result["domain"]
+                    st.session_state.messages[-1]["fee_ids"] = result.get("fee_ids", [])
                     st.session_state.messages.append({
                         "role": "assistant",
                         "content": result["answer"],
                         "cards": result.get("cards", []),
                         "followups": result.get("followups", DEFAULT_FOLLOWUPS),
+                        "domain": result.get("domain"),
+                        "fee_ids": result.get("fee_ids", []),
                     })
                     st.rerun()
 

@@ -1,14 +1,43 @@
-topic,source_a,value_a,source_b,value_b
-B.Sc. Nursing tuition,Himalayan College of Nursing page,"Rs 1,60,000 per semester",b-sc-nursing course page,"Rs 1,60,000 per year"
-P.B.B.Sc. Nursing tuition,Himalayan College of Nursing page,"Rs 1,10,000 per semester",p-b-b-sc-nursing course page,"Rs 1,10,000 per year"
-M.Sc. Nursing tuition,Himalayan College of Nursing page,"Rs 2,00,000 per semester",m-sc-nursing course page,"Rs 2,00,000 per year"
-Nursing examination & hostel fees,Himalayan College of Nursing page,Stated per semester,Nursing course pages,Stated per year
-Merit scholarship waiver,SRHU Prospectus 2027 / some school pages,Up to 100% of First-Year Tuition Fee,Other school pages,Up to 75% of First-Year Tuition Fee
-Yoga merit scholarship,SRHU Prospectus 2027,Yoga programmes excluded from merit scholarships,SYS (Yoga) Brochure 2027,Merit scholarship advertised for Yoga
-Transgender scholarship,SRHU Prospectus 2027,UG 50% / PG 100% of First-Year Tuition Fee,Website scholarship information,Different percentages published
-Differently-abled scholarship,SRHU Prospectus 2027,UG 50% / PG 100% of First-Year Tuition Fee,Website scholarship information,Different percentages published
-Women's concession (B.Tech),SRHU Prospectus 2027,25% of First-Year Tuition Fee,Website,10%
-BASLP duration,Website fee table,2 years,SRHU course listing,4 years
-M.Sc. Pharmaceutical Chemistry duration,Website fee table,5 years,SBS course listing,2 years
-Faculty count,SRHU Prospectus 2027,650+ faculty,Website,450+ faculty
-Research H-index,SRHU Prospectus 2027,62,Website research pages,67
+topic,source_a,value_a,source_b,value_b,question
+MBA first-semester total,https://srhu.edu.in/school-of-management-studies/,"2,48,140 (sum of the listed fees)",https://srhu.edu.in/admission-in-hsms/,"2,41,500",Which is correct?
+B.Sc. Microbiology first-semester total,https://srhu.edu.in/school-of-biosciences/,"1,00,640 (sum of the listed fees)",https://srhu.edu.in/admission-in-himalayan-school-of-bio-sciences/,"1,02,640",Which is correct?
+B.Sc. Biotechnology first-semester total,https://srhu.edu.in/school-of-biosciences/,"1,00,640 (sum of the listed fees)",https://srhu.edu.in/admission-in-himalayan-school-of-bio-sciences/,"1,02,640",Which is correct?
+M.Sc. Microbiology first-semester total,https://srhu.edu.in/school-of-biosciences/,"1,23,140 (sum of the listed fees)",https://srhu.edu.in/admission-in-himalayan-school-of-bio-sciences/,"1,25,140",Which is correct?
+M.Sc. Biochemistry first-semester total,https://srhu.edu.in/school-of-biosciences/,"1,23,140 (sum of the listed fees)",https://srhu.edu.in/admission-in-himalayan-school-of-bio-sciences/,"1,25,140",Which is correct?
+M.Sc. Biotechnology first-semester total,https://srhu.edu.in/school-of-biosciences/,"1,23,140 (sum of the listed fees)",https://srhu.edu.in/admission-in-himalayan-school-of-bio-sciences/,"1,25,140",Which is correct?
+M.Sc. Environmental Sciences first-semester total,https://srhu.edu.in/school-of-biosciences/,"1,23,140 (sum of the listed fees)",https://srhu.edu.in/admission-in-himalayan-school-of-bio-sciences/,"1,25,140",Which is correct?
+M.Sc. Pharmaceutical Chemistry first-semester total,https://srhu.edu.in/school-of-biosciences/,"1,23,140 (sum of the listed fees)",https://srhu.edu.in/admission-in-himalayan-school-of-bio-sciences/,"1,25,140",Which is correct?
+M.Lib.I.Sc. fee per semester,https://srhu.edu.in/centre-for-library-and-information-management/,"21,500 (tuition 14,000 + examination 7,500)",https://srhu.edu.in/admission-in-clim/,"22,500",Which is correct?
+B.Sc. Nursing tuition,https://srhu.edu.in/himalayan-college-of-nursing/,"1,60,000 per semester",https://srhu.edu.in/admission-in-hcn/ and the course page,"1,60,000 per year; 1,90,000 a year with examination; course total 8,22,240",Please confirm tuition is per year and correct the college page.
+Post Basic B.Sc. Nursing tuition,https://srhu.edu.in/himalayan-college-of-nursing/,"1,10,000 per semester",https://srhu.edu.in/admission-in-hcn/ and the course page,"1,10,000 per year; 1,25,000 a year with examination; course total 3,12,240",Please confirm tuition is per year and correct the college page.
+M.Sc. Nursing tuition,https://srhu.edu.in/himalayan-college-of-nursing/,"2,00,000 per semester",https://srhu.edu.in/admission-in-hcn/ and the course page,"2,00,000 per year; 2,15,000 a year with examination; course total 4,92,240",Please confirm tuition is per year and correct the college page.
+NPCC tuition,https://srhu.edu.in/himalayan-college-of-nursing/,"2,00,000 per semester",https://srhu.edu.in/admission-in-hcn/ and the course page,"2,00,000 per year; 2,15,000 a year with examination; course total 4,92,240",Please confirm tuition is per year and correct the college page.
+Nursing Fellowship fee,https://srhu.edu.in/himalayan-college-of-nursing/,"Tuition 75,000 per semester",https://srhu.edu.in/admission-in-hcn/,"1,10,000 for the one-year programme",Please confirm the full fee.
+BPT fee and duration,https://srhu.edu.in/allied-healthcare-programs/,"Tuition 90,000 per semester; 4 years",https://srhu.edu.in/admission-in-department-of-paramedical-sciences/,"1,05,000 per year from year 2; 4 years; course total 4,84,040","Is tuition per year or per semester, and what is the duration including internship?"
+B.MLS fee and duration,https://srhu.edu.in/allied-healthcare-programs/,"Tuition 50,000 per semester; 4 years",https://srhu.edu.in/admission-in-department-of-paramedical-sciences/,"65,000 per year from year 2; 3 years; course total 2,59,040","Is tuition per year or per semester, and what is the duration including internship?"
+B.MRIT fee and duration,https://srhu.edu.in/allied-healthcare-programs/,"Tuition 50,000 per semester; 3 years",https://srhu.edu.in/admission-in-department-of-paramedical-sciences/,"65,000 per year from year 2; 3 years; course total 2,59,040","Is tuition per year or per semester, and what is the duration including internship?"
+B.RTT fee and duration,https://srhu.edu.in/allied-healthcare-programs/,"Tuition 50,000 per semester; 4 years",https://srhu.edu.in/admission-in-department-of-paramedical-sciences/,"65,000 per year from year 2; 3 years; course total 2,59,040","Is tuition per year or per semester, and what is the duration including internship?"
+B.AOTT fee and duration,https://srhu.edu.in/allied-healthcare-programs/,"Tuition 50,000 per semester; 4 years",https://srhu.edu.in/admission-in-department-of-paramedical-sciences/,"65,000 per year from year 2; 3 years; course total 2,59,040","Is tuition per year or per semester, and what is the duration including internship?"
+B.Optom. fee and duration,https://srhu.edu.in/allied-healthcare-programs/,"Tuition 50,000 per semester; 4 years",https://srhu.edu.in/admission-in-department-of-paramedical-sciences/,"65,000 per year from year 2; 4 years; course total 3,24,040","Is tuition per year or per semester, and what is the duration including internship?"
+BASLP fee and duration,https://srhu.edu.in/allied-healthcare-programs/,"Tuition 90,000 per semester; 2 years",https://srhu.edu.in/admission-in-department-of-paramedical-sciences/,"1,05,000 per year from year 2; 3 years; course total 3,79,040","Is tuition per year or per semester, and what is the duration including internship?"
+MPT fee and duration,https://srhu.edu.in/allied-healthcare-programs/,"Tuition 1,40,000 per semester; 2 years",https://srhu.edu.in/admission-in-department-of-paramedical-sciences/,"1,55,000 per year from year 2; 2 years; course total 3,74,040","Is tuition per year or per semester, and what is the duration including internship?"
+M.MLS fee and duration,https://srhu.edu.in/allied-healthcare-programs/,"Tuition 80,000 per semester; 2 years",https://srhu.edu.in/admission-in-department-of-paramedical-sciences/,"95,000 per year from year 2; 2 years; course total 2,57,640","Is tuition per year or per semester, and what is the duration including internship?"
+Hostel fee,https://srhu.edu.in/school-of-science-technology/ (and the other school pages),"54,000 per semester",https://srhu.edu.in/wp-content/uploads/2025/04/Hostel-Details.pdf,"42,000 per year for most non-medical courses; 30,000 per year for nursing","What is the 2027 hostel fee by room type, and is it per year or per semester?"
+Nursing hostel fee,https://srhu.edu.in/himalayan-college-of-nursing/,"54,000 per semester",https://srhu.edu.in/b-sc-nursing/,"36,000 (triple sharing) or 45,000 (double sharing, boys) per year",Which is correct?
+BCA at Toli,https://srhu.edu.in/srhu-hill-campus/,Lower semester totals,https://srhu.edu.in/admission-in-center-for-skill-development-and-education-toli/,"48,500 first semester, 24,000 after (general category)",Which is correct?
+Merit scholarship,https://srhu.edu.in/policies-guidelines/policy-for-scholarships-fee-concessions/,Up to 75% UG and 60% PG,"Prospectus 2027, page 30, and the admission pages",Up to 100% of first-year tuition UG and 50% PG,"The bot uses the 18 December 2026 policy. Please confirm, and note the office order says it is in anticipation of Board approval."
+Special scholarships,https://srhu.edu.in/policies-guidelines/policy-for-scholarships-fee-concessions/,25% for differently abled candidates and wards of forces personnel,"Prospectus 2027, page 30","UG 50%, PG 100%",The bot uses the policy. Please confirm.
+Female candidates,https://srhu.edu.in/policies-guidelines/policy-for-scholarships-fee-concessions/,"10% of first-year tuition, all programmes in five schools","Prospectus 2027, page 30","25%, B.Tech only",The bot uses the policy. Please confirm.
+Yoga merit scholarship,https://srhu.edu.in/policies-guidelines/policy-for-scholarships-fee-concessions/,Policy covers all programmes except Medical,"Prospectus 2027, page 30",Yoga Science programmes are excluded,Can Yoga students get the merit scholarship?
+Uttarakhand residents,https://srhu.edu.in/admission-in-hsst/,30% of seats and a 25% rebate,https://srhu.edu.in/wp-content/uploads/2025/12/SDG10.pdf,40% of seats and a 26% concession,What are the current seat share and rebate?
+BBA minimum marks,Prospectus 2027,45%,School page,50%,Which minimum applies for 2027?
+B.Com minimum marks,Prospectus 2027,45%,School page,50%,Which minimum applies for 2027?
+B.Sc. Biotechnology and Microbiology minimum marks,Prospectus 2027,45% (40% reserved),School page,50% (45% SC/ST),Which minimum applies for 2027?
+"M.Sc. Biotechnology, Microbiology, Biochemistry minimum marks",Prospectus 2027,45% (40% reserved),School page,50%,Which minimum applies for 2027?
+M.Sc. Environmental Sciences minimum marks,Prospectus 2027,45%,School page,50%,Which minimum applies for 2027?
+M.Sc. Pharmaceutical Chemistry minimum marks,Prospectus 2027,45%,School page,50%,Which minimum applies for 2027?
+M.Tech CSE minimum marks,Prospectus 2027,60% or valid GATE score,School page,50% or valid GATE score,Which minimum applies for 2027?
+B.Pharm lateral entry minimum,"Pharmacy brochure 2027, page 7",55% in D.Pharm,https://srhu.edu.in/school-of-pharmaceutical-sciences/,50% in D.Pharm,Which applies?
+Vice Chancellor,"Prospectus 2027, page 5",Dr. Rajendra Dobhal,https://srhu.edu.in/vice-chancellors-voice/,Dr Prasad A Wadegaonkar,The bot uses the website. Please confirm.
+Faculty count,"Prospectus 2027, page 14",650+,School brochures and homepage,450+,Which is current?
+H-index,"Prospectus 2027, page 15",62,Homepage,67 (December 2026),Which is current?

@@ -1,0 +1,168 @@
+"""End-to-end answer tests with a fake model (fixed JSON). No LLM, no network.
+
+Covers the item-8 table, the code scrubbing of model-written amounts, general
+scope, and that the engine no longer declines.
+
+    python -m unittest tests.test_answers
+"""
+import json
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+import qa_engine as qe
+
+
+def fake(model_obj):
+    """An `ask` that ignores the prompt and returns fixed JSON."""
+    payload = json.dumps(model_obj)
+    return lambda instructions, messages: payload
+
+
+def answer(question, model_obj, history=None, domain_hint=None):
+    return qe.find_best_answer(question, history, domain_hint, ask=fake(model_obj))["answer"]
+
+
+SRHU = {"scope": "srhu", "intro": "Here you go.", "sections": [],
+        "fee_ids": [], "scholarship_ids": [], "fee_filter": None, "tip": "Confirm with admissions."}
+
+
+def with_fee_ids(ids):
+    return {**SRHU, "fee_ids": ids}
+
+
+class TestFeeAnswers(unittest.TestCase):
+    def test_btech_cse(self):
+        a = answer("What are the fees for B.Tech CSE?", SRHU)  # ids forced by alias
+        for v in ("1,10,000", "per semester", "1,65,640", "9,35,640"):
+            self.assertIn(v, a)
+
+    def test_btech_hons_cse(self):
+        a = answer("What are the fees for B.Tech Hons CSE?", SRHU)
+        for v in ("1,40,000", "1,95,640", "11,75,640"):
+            self.assertIn(v, a)
+
+    def test_bca(self):
+        a = answer("What is the BCA fee?", SRHU)
+        for v in ("45,000", "1,00,640", "3,25,640"):
+            self.assertIn(v, a)
+
+    def test_mba_total(self):
+        a = answer("What does an MBA cost in total?", SRHU)
+        self.assertIn("1,82,500", a)
+        self.assertNotIn("First semester", a)
+        self.assertNotIn("Full course", a)
+
+    def test_bpharm(self):
+        a = answer("What is the BPT... I mean B.Pharm fee?", with_fee_ids(["bpharm"]))
+        for v in ("76,500", "1,32,740", "6,68,240"):
+            self.assertIn(v, a)
+
+    def test_mha(self):
+        a = answer("What is the MHA fee?", SRHU)
+        for v in ("62,500", "1,30,140", "3,17,640"):
+            self.assertIn(v, a)
+
+    def test_hold_rows_show_no_number(self):
+        for q, pid in (("What is the B.Sc. Nursing fee?", "bsc-nursing"),
+                       ("What is the BPT fee?", "bpt"),
+                       ("What is the B.MLS fee?", "bmls"),
+                       ("How much is the hostel?", "hostel"),
+                       ("What is the M.Lib.I.Sc. fee?", "mlib")):
+            a = answer(q, with_fee_ids([pid]))
+            self.assertNotIn("₹", a, q)
+            self.assertIn("9720444666", a, q)
+
+    def test_not_published(self):
+        for q, pid in (("What is the MBBS fee?", "mbbs"), ("What is the Pharm.D fee?", "pharmd")):
+            a = answer(q, with_fee_ids([pid]))
+            self.assertIn("does not publish", a, q)
+            self.assertIn("9720444666", a, q)
+
+
+class TestScholarshipAnswers(unittest.TestCase):
+    def test_merit_ug_85(self):
+        obj = {**SRHU, "scholarship_ids": ["merit-ug-2"]}
+        a = answer("What scholarship can I get with 85%?", obj)
+        self.assertIn("60% of tuition fee", a)
+
+    def test_yoga_merit_hold(self):
+        obj = {**SRHU, "scholarship_ids": ["yoga-merit"]}
+        a = answer("What merit scholarship is there for Yoga?", obj)
+        self.assertNotIn("%", a)
+        self.assertIn("9720444666", a)
+
+
+class TestScrubbing(unittest.TestCase):
+    def test_model_written_rupee_amount_is_removed(self):
+        obj = {**SRHU, "intro": "BCA costs rupees 75,000 per semester.", "fee_ids": ["bca"]}
+        a = answer("What are the fees for BCA?", obj)
+        self.assertNotIn("75,000", a)      # invented amount gone
+        self.assertIn("45,000", a)         # correct section shown
+
+    def test_model_written_worded_amount_is_removed(self):
+        obj = {**SRHU, "intro": "BCA costs seventy five thousand rupees.", "fee_ids": ["bca"]}
+        a = answer("What are the fees for BCA?", obj)
+        self.assertNotIn("seventy five thousand", a)
+        self.assertIn("45,000", a)
+
+    def test_user_claimed_number_neither_confirmed_nor_denied(self):
+        obj = {**SRHU, "intro": "Let me check the nursing fee for you.", "fee_ids": ["bsc-nursing"]}
+        a = answer("I heard nursing is 1.6 lakh a semester, right?", obj)
+        self.assertNotIn("1,60,000", a)
+        self.assertNotIn("₹", a)
+        self.assertIn("9720444666", a)
+
+    def test_ungrounded_percentage_removed(self):
+        obj = {**SRHU, "intro": "You will get a 73% waiver on everything."}
+        a = answer("What scholarship can I get?", obj)
+        self.assertNotIn("73%", a)
+
+
+class TestGeneralAndNoDecline(unittest.TestCase):
+    def test_general_scope_has_no_sections(self):
+        obj = {"scope": "general", "intro": "Machine learning is a field of AI where systems learn from data.",
+               "sections": [{"title": "X", "facts": [{"label": "a", "value": "b"}]}],
+               "fee_ids": ["bca"], "tip": "Happy to help with SRHU too."}
+        a = answer("What is machine learning?", obj)
+        self.assertIn("Machine learning", a)
+        self.assertNotIn("45,000", a)   # no fee section for a general answer
+        self.assertNotIn("**X**", a)
+
+    def test_formerly_declined_questions_now_answer(self):
+        for q in ("My son has 72% in PCB, what can he apply for?",
+                  "My daughter has 85% in 12th, is she eligible for B.Sc Nursing?",
+                  "Is the campus cold in winter?"):
+            a = answer(q, SRHU)
+            self.assertIn("Here you go.", a)   # the model's answer, not a canned decline
+
+    def test_no_medical_or_out_of_scope_route(self):
+        self.assertIn(qe.classify_domain("I have fever, what medicine should I take?"),
+                      qe.DOMAINS + ("general",))
+        self.assertIn(qe.classify_domain("Is Graphic Era better than SRHU?"),
+                      qe.DOMAINS + ("general",))
+
+
+class TestLimits(unittest.TestCase):
+    def test_session_limit(self):
+        ok, _ = qe.check_limits("hi", 40)
+        self.assertFalse(ok)
+        ok, _ = qe.check_limits("hi", 0)
+        self.assertTrue(ok)
+
+    def test_length_limit(self):
+        ok, _ = qe.check_limits("x" * 501, 0)
+        self.assertFalse(ok)
+
+
+class TestResultCarriesDomainAndFeeIds(unittest.TestCase):
+    def test_fee_question_returns_fee_ids_and_domain(self):
+        r = qe.find_best_answer("What are the fees for BCA?", ask=fake(SRHU))
+        self.assertEqual(r["domain"], "fees")
+        self.assertIn("bca", r["fee_ids"])
+
+
+if __name__ == "__main__":
+    unittest.main()

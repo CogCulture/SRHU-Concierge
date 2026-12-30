@@ -1,0 +1,127 @@
+SOURCE: SST Brochure 2027
+SCHOOL: School of Science & Technology
+
+[School of Science & Technology, brochure page 7]
+UG PROGRAMMES
+B.Tech. (Computer Science & Engineering)
+Offered as B.Tech. CSE and B.Tech. (Hons.) CSE and aligned with NEP 2020, the programme develops technical
+expertise, problem-solving ability, and industry-ready skills for global technology careers.
+Specialisations: Artificial Intelligence & Machine Learning, Data Science & Machine Learning, Cyber Security,
+Generative AI, and Cloud Computing & MLOps.
+B.Tech. in Electronics & Communication Engineering (ECE)
+The programme builds strong foundations in electronics, communication systems, and semiconductor
+technologies with specialised learning in VLSI, embedded systems, and chip design.
+Specialisation: VLSI Design
+B.Des. (Animation & VFX, Game Design)
+The programme prepares students for careers in animation, VFX, gaming, and digital media through studio
+based learning and hands-on projects.
+BCA (Honours / Honours with Research)
+Offered as BCA, BCA (Honours), and BCA (Honours with Research) under NEP 2020, it integrates emerging areas
+including AI & ML, IoT, Networking, and Software Engineering.
+B.Sc. Data Science (Honours / Honours with Research)
+This NEP 2020-aligned programme builds strong foundations in data science, statistics, and computing with
+exposure to data analytics, machine learning, visualisation, and AI-driven decision-making.
+B.Sc. (Animation, VFX & Gaming)
+The programme builds strong foundations in creative design, visual storytelling, animation, VFX, and interactive
+media through hands-on, project-based learning.
+
+[School of Science & Technology, brochure page 8]
+PG PROGRAMMES
+MCA - Master of Computer Applications
+The programme provides advanced knowledge in computer applications, software development, and emerging
+technologies through an industry-responsive curriculum covering AI, Cloud Computing, Data Mining, Software
+Engineering, and related areas. With hands-on The programme provides advanced knowledge in computer
+applications, software development, and emerging technologies through an industry-responsive curriculum
+covering AI, Cloud Computing, Data Mining, Software Engineering, and related areas. With hands-on learning
+and industry exposure, students develop technical expertise, problem-solving, and professional skills for
+dynamic careers in IT and emerging technology sectors.
+M.Tech. - Computer Science & Engineering (CSE)
+This research-oriented programme provides advanced knowledge and hands-on expertise in Artificial
+Intelligence, Cyber Security, Data Science, and Cloud Computing. Through research, industry collaboration,
+and interdisciplinary learning, students develop analytical and innovation capabilities for careers in academia,
+research, and technology-driven industries.
+PhD
+A research-intensive PhD programme focused on innovation, interdisciplinary inquiry, and technology
+driven problem-solving across areas including AI, Machine Learning, Data Science, Cybersecurity, IoT, Cloud
+Computing, and Blockchain. Supported by advanced laboratories, Centres of Excellence, expert mentorship,
+and industry collaboration, scholars engage in publications, patents, and impactful research for careers in
+academia, industry, and innovation.
+
+[School of Science & Technology, brochure page 9]
+RESEARCH & LABS
+Centre of Excellence In AI & Data Insight (CE-AIDI)
+SST dedicated hub for AI, machine learning, and data analytics is supported by advanced GPU-enabled
+infrastructure, industry-standard labs, faculty mentorship, and collaborative research. This ecosystem
+enables high-performance computing, project-based learning, and development of AI-driven solutions
+across healthcare, education, and technology industry.
+IoT & Drone Laboratories
+Dedicated laboratories offering hands-on learning in IoT, automation, smart systems, sensor technologies,
+and drone design, with applications across smart agriculture, healthcare, and urban infrastructure.
+Animation & Creative Media Labs
+Industry-equipped laboratories supporting hands-on learning in 2D/3D Animation, VFX, Game Design, Motion
+Graphics, and Digital Media through real-world creative projects and professional production workflows.
+Interdisciplinary Research with HIMS
+In collaboration with Himalayan Institute of Medical Sciences, SST advances technology-enabled healthcare
+research in AI, deep learning, medical imaging, predictive analytics, and data-driven diagnostics, contributing
+to improved clinical outcomes.
+
+[School of Science & Technology, brochure page 11]
+COLLABORATIONS
+Through a blend of school-led collaborations and university-level MoU’s, SRHU–SST connects students
+with leading industry bodies and academic institutions. These alliances enable exchanges, joint research,
+employability programs and community-oriented projects—broadening global outlook while deepening
+local impact.
+Industry & Institutional Collaborations
+Delft University of
+Technology
+e-Yantra, IIT Bombay
+EC-Council
+Virtual Lab, IIT Roorkee
+NITTTR
+Amazon Web Services
+Nusa Putra University,
+Indonesia
+ICT Academy
+Information Technology
+Development Agency
+IIT Bombay,
+Spoken Tutorial
+Defence Research &
+Development
+Organisation - DRDO
+IIT- Delhi
+STUDENT CHAPTERS
+ACM Student Chapter
+IEEE Women in
+Engineering
+IEEE Robotics &
+Automation Society
+IEEE Student Branch
+
+[School of Science & Technology, brochure page 15]
+BEYOND THE CLASSROOM
+SST enriches learning through guest lectures, seminars, workshops, hackathons, and expert interactions that
+expose students to emerging technologies and industry practices. National and international engagements,
+hands-on technical training, and innovation initiatives strengthen practical skills, creativity, and readiness for
+competitive and professional environments. Some of the academic initiatives include the 5th IEEE International
+Conference (IoT-SIU) 2025, the International Symposium – AI and the Future of Work: Reimagining Jobs, Skills,
+and Society, and the Indian Defence Conclave.
+Competitive initiatives such as TechForge 2.0 (Internal Hackathon for the Smart India Hackathon) and
+UDHBHAV-2025 (organised in collaboration with the Government of Uttarakhand's AI Mission) cultivate
+innovation and national-level readiness.
+
+[School of Science & Technology, brochure page 17]
+WHY
+CHOOSE
+SST
+Future-Ready, NEP 2020-Aligned Education: Industry-aligned programmes across emerging
+domains including AI, ML, Data Science, VLSI, Animation, VFX, and many more.
+Advanced Research, Innovation & Technology Ecosystem: Strong ecosystem for innovation and
+future technologies with Centres of Excellence, advanced laboratories, & interdisciplinary research.
+National Recognition & Entrepreneurship Culture: National recognition for student innovation,
+fostering a strong culture of entrepreneurship, incubation, research, and startup development.
+Industry Integration, Certifications & Career Outcomes: Live projects, hackathons, internships,
+industry exposure, certifications, Earn While You Learn opportunities, and strong placement support.
+Global Exposure, Technical Leadership & Holistic Growth: Active student chapters, global
+collaborations, international exposure, technical leadership opportunities, and a holistic ecosystem
+rooted in innovation, wellbeing, and professional growth.

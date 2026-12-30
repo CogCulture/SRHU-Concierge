@@ -35,3 +35,6 @@ streamlit.log
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# The source-of-truth data drop (its extracted files are committed, not the zip)
+srhu-data.zip

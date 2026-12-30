@@ -8,7 +8,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from qa_engine import classify_domain, domain_hits, load_qa_data, _resolve_domains
+from qa_engine import classify_domain, domain_hits, load_qa_data, _resolve_domains, DOMAINS
 
 
 def _all_questions():
@@ -52,13 +52,17 @@ class TestRouting(unittest.TestCase):
         self.assertEqual(classify_domain("what about MCA?", hist), "fees")
         self.assertEqual(_resolve_domains("what about MCA?", hist, None), ("fees", ["fees"]))
 
-    def test_medical_advice_declined_but_programme_words_are_not(self):
-        self.assertEqual(classify_domain("I have fever, what medicine should I take?"), "medical")
+    def test_no_decline_outcomes(self):
+        # Every question now reaches the model; there is no 'medical' or
+        # 'out_of_scope' route any more (item 2).
+        for q in ("I have fever, what medicine should I take?",
+                  "Is Graphic Era better than SRHU?",
+                  "My son has 72% in PCB, what can he apply for?"):
+            self.assertIn(classify_domain(q), DOMAINS + ("general",), q)
+
+    def test_programme_words_still_route_to_programmes(self):
         self.assertEqual(classify_domain("Is MBBS available?"), "programmes")
         self.assertEqual(classify_domain("How many nursing seats are there?"), "programmes")
-
-    def test_other_university_is_out_of_scope(self):
-        self.assertEqual(classify_domain("Is Graphic Era better?"), "out_of_scope")
 
 
 if __name__ == "__main__":

@@ -48,6 +48,10 @@ GEMINI_MODEL = "gemini-3.5-flash-lite"
 # How many earlier messages are sent along, so follow-up questions make sense
 HISTORY_LIMIT = 6
 
+# An open assistant can be misused at the account's cost, so cap each session.
+MAX_QUESTIONS_PER_SESSION = 40
+MAX_QUESTION_CHARS = 500
+
 # ──────────────────────────────────────────────
 # UI Settings
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
