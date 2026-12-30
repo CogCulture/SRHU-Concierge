@@ -35,56 +35,59 @@ names live in `config.py` and are intentionally not changed here.
 
 | File | Role |
 |---|---|
-| `app.py` | Streamlit UI. All colours/fonts come from `theme.py`; it holds no hex of its own. |
+| `app.py` | Streamlit UI. All colours/fonts come from `theme.py`; it holds no hex of its own. Caps questions per session and length. |
 | `theme.py` | The single source of brand colours and fonts (measured from srhu.edu.in). |
-| `qa_engine.py` | Routing, domain-scoped knowledge loading, the rules prompt, and the code checks on the model's answer. |
-| `get_website_text.py` | Scrapes the pages in `pages.txt` into `knowledge/<domain>/*.txt` and pulls fee tables into `sheets/fees_website.csv`. |
-| `tools/build_fees.py` | Builds the curated `sheets/fees.csv` from the scrape (marks conflicts, computes totals, adds not-published rows). |
-| `tools/extract_brochures.py` | One-off: extracts programme/fee text from the 2027 brochure PDFs (the PDFs are never committed). |
-| `knowledge/<domain>/*.txt` | Per-domain page text. Only the domains a question touches are loaded. |
-| `sheets/*.csv` | Structured facts: programmes, fees, scholarships, placements, dates, conflicts. |
+| `fees.py` | Fees and scholarships, built by code from the CSVs. The model is shown only ids; `fees.py` renders the amounts. |
+| `qa_engine.py` | Routing, sparse knowledge loading, the rules prompt, and the code that scrubs model-written amounts. |
+| `get_website_text.py` | Scrapes `pages.txt` into `knowledge/<domain>/*.txt`, removing fee/scholarship lines, hostel fees, faculty counts and the H-index. Writes no CSVs. |
+| `tools/extract_brochures.py` | One-off: extracts programme text from the 2027 brochure PDFs (the PDFs are never committed). |
+| `tools/check_fees.py` | By-hand: re-checks each priced fee row against its source and moves it to `hold` if an amount is gone. Never writes a new amount. |
+| `knowledge/<domain>/*.txt` | Per-domain website text and `brochure_*.txt`. Only the sheets and school text a question needs are loaded. |
+| `sheets/*.csv` | Authoritative facts: fees, scholarships, programmes, placements, dates, phd_seats, conflicts. Treat as source of truth. |
 | `qa_data.json` | Home-grid copy and the pre-authored questions per domain. |
+
+## Fees and scholarships are never written by the model
+
+The model never sees a rupee amount or a scholarship percentage. It is given only
+the **ids, names, aliases and conditions** from `sheets/fees.csv` and
+`sheets/scholarships.csv`, it returns `fee_ids` / `scholarship_ids` (and an
+optional `fee_filter` for "cheapest" questions), and `fees.py` renders the real,
+checked numbers by `status`:
+
+- `verified` / `single_source`: the regular, first-period and full-course lines.
+- `hold`: "admissions is confirming this fee" — no number, ever.
+- `not_published`: SRHU does not publish it — no number.
+
+Any amount or percentage the model writes in its own prose is deleted unless it is
+in `placements.csv` / `dates.csv` or the user typed it, and fees are never added
+up for the user. At startup `fees.csv` is validated strictly (a `hold` row with an
+amount, or a `regular_total` that isn't tuition + examination, logs a warning and
+renders the fallback). To change a price, edit `sheets/fees.csv` by hand — nothing
+regenerates it.
 
 ## Refreshing the website text
 
 ```bash
 python get_website_text.py      # re-scrape every page in pages.txt (1s between requests)
-python tools/build_fees.py      # rebuild sheets/fees.csv from the fresh scrape
 ```
 
-`get_website_text.py` expands each fee table's colspan/rowspan into a real grid,
-writes one CSV row per course per fee head, then removes the table (and any
-fee/scholarship line) from the saved page text so numbers live only in the CSVs.
-It drops boilerplate lines that repeat across pages, and skips 2024/2025 content.
-On a page failure the existing files are left unchanged.
+It removes fee tables, fee and scholarship lines, hostel fees, faculty counts, the
+H-index and (on the Allied Healthcare page) course durations, drops boilerplate
+that repeats across pages, and skips 2024/2025 content. It **never** writes the
+CSVs or the `brochure_*.txt` files — those are the source of truth. On a page
+failure the existing files are left unchanged. To add or move a page, edit
+`pages.txt` — one line per page, `domain<space>url`.
 
-To add or move a page, edit `pages.txt` — one line per page, `domain<space>url`.
+## When a source disagrees, or a fee can't be confirmed
 
-## Conflicts: how disputed numbers are handled
+`sheets/conflicts.csv` records items where sources disagree, with both values and
+their sources; it is **never** sent to the model. A fee that is unconfirmed is a
+`hold` row (no amount) and a fee SRHU does not publish is `not_published`.
 
-Some sources disagree (for example the nursing pages list the same tuition as
-"per semester" in one place and "per year" in another). Every such item is:
-
-1. recorded in `sheets/conflicts.csv` with **both** values and their sources
-   (this file is **never** sent to the model), and
-2. flagged `status=conflict` on its row in `fees.csv` / `scholarships.csv`.
-
-At load time `qa_engine.load_info()` replaces the value of every `conflict` row
-with **"To be confirmed by SRHU admissions"**, so the model never sees a disputed
-number. Fees SRHU does not publish are rows with `status=not_published`.
-
-### Clearing a conflict once SRHU confirms it
-
-When SRHU confirms the correct value:
-
-1. In the relevant CSV (`sheets/fees.csv` or `sheets/scholarships.csv`), find the
-   row(s) for that item, set the correct `amount_inr` / `benefit`, and change
-   `status` from `conflict` to `ok`.
-2. Delete the matching row from `sheets/conflicts.csv`.
-3. If it is a tuition row with a now-confirmed duration, re-run
-   `python tools/build_fees.py` so its computed total is regenerated.
-
-That's all — `load_info()` stops blanking it automatically once `status` is `ok`.
+To confirm a held fee, edit its row in `sheets/fees.csv`: fill the amounts and set
+`status` to `verified` (or `single_source` if only one source lists it). Run
+`python tools/check_fees.py` any time to re-check priced rows against their
+sources; it only ever moves a row **to** hold, so a wrong number cannot creep in.
 
 ## Fonts
 
