@@ -7,7 +7,6 @@ for prospective students and parents. Colours and fonts come from theme.py.
 import base64
 import os
 import html
-import re
 import time
 import streamlit as st
 from qa_engine import (
@@ -17,6 +16,7 @@ from qa_engine import (
     check_limits,
     DEFAULT_FOLLOWUPS,
 )
+from chat_format import answer_html, question_html
 from config import PAGE_TITLE, MAX_QUESTION_CHARS
 import theme as T
 
@@ -109,7 +109,7 @@ _SHIELD_PATH = os.path.join(BASE_DIR, "assets", "srhu_shield.png")
 if os.path.exists(_SHIELD_PATH):
     AVATAR_BADGE_HTML = (
         '<div class="srhu-avatar-circle">'
-        f'<img src="{_png_uri(_SHIELD_PATH)}" alt="SRHU" height="20">'
+        f'<img src="{_png_uri(_SHIELD_PATH)}" alt="SRHU" height="22">'
         '</div>'
     )
 else:
@@ -725,6 +725,15 @@ _APP_CSS = f"""
     background-repeat: no-repeat;
   }}
 
+  .st-key-scroll_helper {{
+    position: absolute !important;
+    height: 0 !important;
+    overflow: hidden !important;
+  }}
+  .srhu-user-row {{
+    scroll-margin-top: 12px;
+  }}
+
   /* ── Chat Messages ─────────────────────────── */
   .st-key-chat_stream {{
     min-height: 500px !important;
@@ -752,6 +761,11 @@ _APP_CSS = f"""
     word-wrap: break-word;
   }}
 
+  .srhu-user-bubble p {{
+    margin: 0;
+    color: inherit;
+  }}
+
   /* Assistant Row: Avatar + Bubble (white with hairline border) */
   .srhu-asst-row {{
     display: flex;
@@ -759,7 +773,7 @@ _APP_CSS = f"""
     gap: 10px;
     width: 100%;
     box-sizing: border-box;
-    padding-right: 30px;
+    padding-right: 6px;
   }}
   .srhu-avatar-circle {{
     width: 32px;
@@ -789,57 +803,118 @@ _APP_CSS = f"""
     background: {T.SURFACE};
     border: 1px solid var(--srhu-hairline);
     border-radius: 16px;
-    padding: 11px 16px;
+    padding: 15px 18px;
     max-width: calc(100% - 44px);
     color: var(--srhu-navy);
-    font-size: 13.8px;
-    line-height: 1.48;
+    font-size: 14px;
+    line-height: 1.55;
     box-shadow: 0 3px 12px {T.shadow(0.05)};
     word-wrap: break-word;
   }}
+  /* Answer text: intro, section titles, points, notes, buttons (chat_format.py) */
   .srhu-asst-bubble p {{
-    margin: 0 0 6px 0;
+    margin: 0;
   }}
-  .srhu-asst-bubble p:last-child {{
-    margin-bottom: 0;
+  .srhu-asst-bubble p + p {{
+    margin-top: 10px;
   }}
-  .srhu-asst-bubble p.srhu-sec-head {{
-    margin: 22px 0 6px 0;
+  .srhu-asst-bubble .srhu-sec-head {{
+    margin: 18px 0 0 0 !important;
     padding-top: 16px;
     border-top: 1px solid var(--srhu-hairline);
-    font-size: 12px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-size: 15px;
+    line-height: 1.35;
+    font-weight: 700;
     color: var(--srhu-blue);
   }}
-  .srhu-asst-bubble p.srhu-sec-head strong {{
+  .srhu-asst-bubble .srhu-sec-head:first-child {{
+    margin-top: 0 !important;
+    padding-top: 0;
+    border-top: none;
+  }}
+  .srhu-pts {{
+    display: flex;
+    flex-direction: column;
+    margin-top: 10px;
+  }}
+  .srhu-pt {{
+    padding: 9px 0;
+    border-bottom: 1px solid var(--srhu-tint);
+  }}
+  .srhu-pt:first-child {{
+    padding-top: 2px;
+  }}
+  .srhu-pt:last-child {{
+    border-bottom: none;
+    padding-bottom: 2px;
+  }}
+  .srhu-pt-label {{
     font-weight: 700;
+    color: var(--srhu-navy);
   }}
-  .srhu-asst-bubble p.srhu-sec-btn {{
-    margin: 8px 0 4px 0;
+  .srhu-pt-stack .srhu-pt-label, .srhu-pt-stack .srhu-pt-value, .srhu-pt-extra {{
+    display: block;
   }}
-  .srhu-asst-bubble p.srhu-sec-btn + p {{
-    margin-top: 18px;
+  .srhu-pt-stack .srhu-pt-value {{
+    margin-top: 2px;
+    color: var(--srhu-muted);
   }}
-  .srhu-asst-bubble p.srhu-sec-btn a {{
+  .srhu-pt-row {{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 14px;
+  }}
+  .srhu-pt-row .srhu-pt-label {{
+    font-weight: 500;
+    color: var(--srhu-muted);
+  }}
+  .srhu-pt-row .srhu-pt-value {{
+    font-weight: 700;
+    color: var(--srhu-navy);
+  }}
+  .srhu-pt-extra {{
+    flex-basis: 100%;
+    margin-top: 2px;
+    font-size: 12.3px;
+    color: var(--srhu-muted);
+  }}
+  .srhu-pts + p, .srhu-btns + p {{
+    margin-top: 14px !important;
+  }}
+  .srhu-asst-bubble .srhu-note {{
+    font-size: 12.3px;
+    line-height: 1.45;
+    color: var(--srhu-muted);
+  }}
+  .srhu-btns {{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }}
+  .srhu-btns a {{
     display: inline-block;
-    padding: 5px 14px;
+    padding: 6px 15px;
     border: 1px solid var(--srhu-blue);
     border-radius: 999px;
-    color: var(--srhu-blue);
-    font-size: 12px;
+    color: var(--srhu-blue) !important;
+    font-size: 12.5px;
     font-weight: 600;
-    text-decoration: none;
+    text-decoration: none !important;
     background: var(--srhu-tint);
   }}
-  .srhu-asst-bubble p.srhu-sec-btn a:hover {{
+  .srhu-btns a:hover {{
     background: var(--srhu-blue);
-    color: #FFFFFF;
+    color: {T.SURFACE} !important;
   }}
   .srhu-asst-bubble a {{
     color: var(--srhu-blue);
     font-weight: 600;
     text-decoration: underline;
+  }}
+  .srhu-nowrap {{
+    white-space: nowrap;
   }}
 
   /* ── Structured Recommendation Card List (inert unless the engine returns cards) ─ */
@@ -1077,34 +1152,6 @@ st.markdown(_APP_CSS, unsafe_allow_html=True)
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 # Helper: Safe Inline Formatting & Navigation
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-def _format_chat_html(text: str) -> str:
-    """Safely escapes text while preserving **bold**, [name](url) links, and line breaks."""
-    escaped = html.escape((text or "").strip())
-    escaped = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", escaped)
-    escaped = re.sub(r"(?<![*\w])\*([^*\n]+?)\*(?![*\w])", r"<em>\1</em>", escaped)
-
-    def _link_repl(match):
-        label, url = match.group(1), match.group(2)
-        if url.startswith(("https://", "http://", "tel:", "mailto:")):
-            return f'<a href="{url}" target="_blank" rel="noopener noreferrer">{label}</a>'
-        return label
-
-    escaped = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", _link_repl, escaped)
-    paragraphs = [p.strip() for p in re.split(r"\n\s*\n", escaped) if p.strip()]
-    if not paragraphs:
-        return ""
-    out = []
-    for p in paragraphs:
-        body = p.replace(chr(10), "<br>")
-        if re.fullmatch(r"<strong>[^<]*</strong>", p):
-            out.append(f'<p class="srhu-sec-head">{body}</p>')
-        elif re.fullmatch(r"<a [^>]*>[^<]*</a>", p):
-            out.append(f'<p class="srhu-sec-btn">{body}</p>')
-        else:
-            out.append(f"<p>{body}</p>")
-    return "".join(out)
-
-
 def submit_question(question_text: str, domain: str = None):
     """domain: pass the domain id when the question came from a tap on that domain's
     pre-authored row, so the answer engine trusts it instead of re-guessing."""
@@ -1144,6 +1191,28 @@ def render_header(view: str):
                 st.html(HEADER_BRAND_LABEL_HTML, width="content")
             st.html(PHONE_LINK_HTML, width="content")
         st.html(HEADER_WAVE_HTML)
+
+
+def scroll_to_latest(turn: int):
+    """Brings the newest question to the top of the chat, so its answer is what the
+    user sees. The turn number makes the script run again for each message."""
+    with st.container(key="scroll_helper"):
+        st.html(
+            f"""<script>
+            /* turn {turn} */
+            (() => {{
+            const go = () => {{
+              const rows = document.querySelectorAll('.srhu-user-row');
+              const row = rows[rows.length - 1];
+              if (!row) return;
+              // Scroll only the chat area, so the header stays where it is.
+              let box = row.parentElement;
+              while (box && box.scrollHeight <= box.clientHeight + 4) box = box.parentElement;
+              if (box) box.scrollBy({{top: row.getBoundingClientRect().top - box.getBoundingClientRect().top - 12, behavior: 'smooth'}});
+            }};
+            setTimeout(go, 150); setTimeout(go, 600);
+            }})();
+            </script>""", unsafe_allow_javascript=True)
 
 
 def render_bottom_ask_bar():
@@ -1244,7 +1313,7 @@ with st.container(key="srhu_shell"):
                     st.html(
                         f'<div class="srhu-asst-row">'
                         f'{AVATAR_BADGE_HTML}'
-                        f'<div class="srhu-asst-bubble">{_format_chat_html(WELCOME_MSG)}</div>'
+                        f'<div class="srhu-asst-bubble">{answer_html(WELCOME_MSG)}</div>'
                         f'</div>'
                     )
 
@@ -1252,14 +1321,14 @@ with st.container(key="srhu_shell"):
                     if msg["role"] == "user":
                         st.html(
                             f'<div class="srhu-user-row">'
-                            f'<div class="srhu-user-bubble">{_format_chat_html(msg["content"])}</div>'
+                            f'<div class="srhu-user-bubble">{question_html(msg["content"])}</div>'
                             f'</div>'
                         )
                     else:
                         st.html(
                             f'<div class="srhu-asst-row">'
                             f'{AVATAR_BADGE_HTML}'
-                            f'<div class="srhu-asst-bubble">{_format_chat_html(msg["content"])}</div>'
+                            f'<div class="srhu-asst-bubble">{answer_html(msg["content"])}</div>'
                             f'</div>'
                         )
 
@@ -1331,5 +1400,8 @@ with st.container(key="srhu_shell"):
                         width="content",
                     ):
                         submit_question(p_label)
+
+            if len(st.session_state.messages) > 2:
+                scroll_to_latest(len(st.session_state.messages))
 
     render_bottom_ask_bar()

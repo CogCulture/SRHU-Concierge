@@ -133,10 +133,14 @@ class TestGeneralAndNoDecline(unittest.TestCase):
 
     def test_formerly_declined_questions_now_answer(self):
         for q in ("My son has 72% in PCB, what can he apply for?",
-                  "My daughter has 85% in 12th, is she eligible for B.Sc Nursing?",
                   "Is the campus cold in winter?"):
             a = answer(q, SRHU)
             self.assertIn("Here you go.", a)   # the model's answer, not a canned decline
+
+    def test_eligibility_for_a_named_course_comes_from_the_sheet(self):
+        a = answer("My daughter has 85% in 12th, is she eligible for B.Sc Nursing?", SRHU)
+        self.assertIn("min. 45% PCB", a)
+        self.assertIn("Seats: 250", a)
 
     def test_no_medical_or_out_of_scope_route(self):
         self.assertIn(qe.classify_domain("I have fever, what medicine should I take?"),

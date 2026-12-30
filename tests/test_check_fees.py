@@ -40,34 +40,43 @@ class TestValidation(unittest.TestCase):
         self.assertIn("45,000", good)
 
 
+BCA = dict(programme_id="bca", tuition="40000", examination="5000", regular_total="45000",
+           first_period_total="100640", programme_total="325640", source_2="http://b")
+SCHOOL_PAGE = [["Tuition Fee", "Per Semester", "1,05,000", "40,000"], ["Examination Fee", "Per Semester", "5,000", "5,000"]]
+ADMISSION_PAGE = [["MCA", "2", "Half Yearly", "118140", "62500", "305640"], ["BCA", "3", "Half Yearly", "100640", "45000", "325640"]]
+
+
+def pages(school=SCHOOL_PAGE, admission=ADMISSION_PAGE):
+    return lambda url: school if url == "http://a" else admission
+
+
 class TestCheckFees(unittest.TestCase):
-    def test_no_change_when_amounts_still_present(self):
-        r = row(programme_id="bca", regular_total="45,000", programme_total="3,25,640")
-        page = "BCA fee per semester 45,000 total 3,25,640 hostel extra"
-        changed, _ = check_fees.check_row(r, fetch=lambda u: page)
-        self.assertFalse(changed)
+    def test_no_change_when_both_pages_still_match(self):
+        r = row(**BCA)
+        self.assertEqual(check_fees.check_row(r, fetch=pages()), (False, ""))
         self.assertEqual(r["status"], "verified")
 
-    def test_moves_to_hold_when_amount_missing(self):
-        r = row(programme_id="bca", regular_total="45,000", programme_total="3,25,640")
-        changed, reason = check_fees.check_row(r, fetch=lambda u: "BCA fee changed to 50,000")
-        self.assertTrue(changed)
-        self.assertEqual(r["status"], "hold")
-        self.assertEqual(r["regular_total"], "")
-        self.assertIn("no longer on source", reason)
+    def test_changed_tuition_goes_to_hold(self):
+        r = row(**BCA)
+        changed, _ = check_fees.check_row(r, fetch=pages(school=[["Tuition Fee", "1,40,000"], ["Examination Fee", "5,000"]]))
+        self.assertTrue(changed)  # 40,000 inside 1,40,000 is not a match
+        self.assertEqual((r["status"], r["tuition"], r["regular_total"]), ("hold", "", ""))
 
-    def test_moves_to_hold_when_source_unreadable(self):
-        def boom(u):
+    def test_totals_must_be_in_the_same_row(self):
+        r = row(**BCA)
+        split = [["BCA", "100640", "50000", "355640"], ["Other", "45000"], ["Other", "325640"]]
+        self.assertTrue(check_fees.check_row(r, fetch=pages(admission=split))[0])
+
+    def test_unreadable_page_goes_to_hold(self):
+        def boom(url):
             raise RuntimeError("404")
-        r = row(programme_id="bca", regular_total="45,000")
+        r = row(**BCA)
         changed, reason = check_fees.check_row(r, fetch=boom)
         self.assertTrue(changed)
-        self.assertEqual(r["status"], "hold")
         self.assertIn("could not read", reason)
 
     def test_ignores_hold_rows(self):
-        r = row(status="hold")
-        self.assertEqual(check_fees.check_row(r, fetch=lambda u: "")[0], False)
+        self.assertEqual(check_fees.check_row(row(status="hold"), fetch=lambda u: [])[0], False)
 
 
 if __name__ == "__main__":

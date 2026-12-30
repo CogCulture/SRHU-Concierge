@@ -1,9 +1,9 @@
 """Answers questions for the SRHU Concierge.
 
-Fees and scholarships are never written by the model: it is shown only ids and
-names (see fees.py), returns ids, and code renders the amounts. Everything else
-is grounded in the domain knowledge under knowledge/ and the sheets in sheets/,
-loaded sparingly - only the sheets and the school text a question actually needs.
+Fees, scholarships, package figures, seats and eligibility for a named course are
+printed by fees.py from the sheets. The model never writes them. The rest of its
+text goes through guard.py, which keeps a sentence only if it has no money in it
+and all of its numbers are in the loaded knowledge.
 """
 import csv
 import functools
@@ -17,6 +17,7 @@ from google import genai
 from google.genai import types
 
 import fees
+import guard
 from config import (
     BASE_DIR, QA_DATA_FILE, HISTORY_LIMIT,
     OPENAI_API_KEY, OPENAI_MODEL, GEMINI_API_KEY, GEMINI_MODEL,
@@ -63,11 +64,12 @@ You answer EVERY question. Decide the scope and set it in the JSON:
 
 For scope "srhu":
 - Use ONLY the INFORMATION below. If something is missing, say so plainly once and give the admissions contact ({ADMISSIONS_PHONE}, {ADMISSIONS_EMAIL}). Never guess.
-- NEVER write a fee, a rupee amount, a scholarship percentage or a course total yourself. The INFORMATION gives you a FEE MENU and a SCHOLARSHIP MENU of ids. Put the matching ids in "fee_ids" and "scholarship_ids" and the program prints the real, checked numbers. If you write an amount it will be deleted.
+- NEVER write a fee, a rupee amount, a scholarship percentage, a salary package or a course total yourself, in digits or in words. The program prints those from checked sheets. If you write one, the sentence is deleted. For a fee question, put the matching ids from the FEE MENU in "fee_ids".
+- If the user states an amount, never agree or disagree with it.
 - For a "cheapest course" or "under N lakh" question, set "fee_filter" ({{"level":"UG|PG|","max_programme_total":number or null,"sort":"low|high"}}) instead of guessing.
 - Never promise admission, a seat, a scholarship or a job. Never predict cut-offs or chances.
 - If a course's minimum marks read "to be confirmed", say SRHU is confirming the minimum. Do not tell anyone they are or are not eligible.
-- "Placement support" is support, not a placement rate. Only state a placement figure the INFORMATION gives.
+- "Placement support" is support, not a placement rate.
 - Admission dates can be tentative; say so. Compare event dates with today's date.
 - Reply in the user's language, including Hindi and Hinglish.
 
@@ -82,10 +84,10 @@ For scope "general":
 VOICE: no em dashes. Contractions are good. Keep it short.
 
 FORMAT. Reply with ONE JSON object only, exactly in this shape:
-{{"scope":"srhu", "intro":"", "sections":[{{"emoji":"", "title":"", "facts":[{{"label":"","value":""}}], "link_label":"", "link_url":""}}], "fee_ids":[], "scholarship_ids":[], "fee_filter":null, "tip":""}}
+{{"scope":"srhu", "intro":"", "sections":[{{"title":"", "facts":[{{"label":"","value":""}}], "link_label":"", "link_url":""}}], "fee_ids":[], "scholarship_ids":[], "fee_filter":null, "tip":""}}
 - intro: one or two sentences answering directly. For a general answer, the whole answer goes here (plus one SRHU line).
 - sections: for non-fee facts (a programme's duration, seats, eligibility; a step). Up to 6. Leave empty for a fee or scholarship question (the ids do the work) and for a general answer.
-- facts: up to 5 {{label,value}} pairs, only facts the INFORMATION gives.
+- facts: up to 5 {{label,value}} pairs, only facts the INFORMATION gives. Label: the course, step or place, a few words. Value: one short phrase, not starting with "Requires". One course per pair.
 - link_label is one of: "Apply now","View course","View details","Call admissions","Get directions". Leave link_url empty unless it is a page link from the INFORMATION.
 - tip: one short next step, often: confirm with admissions. Never an apology."""
 
@@ -113,7 +115,7 @@ def _pill(label: str) -> dict:
 
 
 DOMAIN_FOLLOWUPS = {
-    "programmes": ["What are the eligibility requirements?", "What are the fees for this course?"],
+    "programmes": ["What can I study after 12th with PCB?", "Which is your cheapest UG course?"],
     "admissions": ["What documents do I need?", "When do applications open for 2027?"],
     "fees": ["What scholarships can I get?", "How much is the hostel fee?"],
     "placements": ["Which companies recruit from SRHU?", "Do you help with internships?"],
@@ -123,11 +125,23 @@ DOMAIN_FOLLOWUPS = {
 DEFAULT_FOLLOWUPS = [_pill("What programmes do you offer?"), _pill("How do I apply for 2027?")]
 
 
-def _followups(domain: str, question: str) -> list:
-    labels = DOMAIN_FOLLOWUPS.get(domain, ["What programmes do you offer?", "How do I apply for 2027?"])
+def _followups(domain: str, question: str, ids: list = ()) -> list:
+    """Two suggestions. Names the course when one was asked about, because "the
+    fees for this course" means nothing on its own."""
+    row = fees.fees_by_id().get(ids[0]) if ids else None
+    if row and row["programme_id"] != "hostel":
+        name = row["programme"].split(" (")[0].split(" / ")[0]
+        labels = [f"What are the fees for {name}?", f"What is the eligibility for {name}?", "What scholarships can I get?"]
+        if fees.wants_fee(question):
+            labels = labels[1:]
+        elif fees.wants_course_facts(question):
+            labels = [labels[0], labels[2]]
+    else:
+        labels = DOMAIN_FOLLOWUPS.get(domain, [])
     q = (question or "").strip().lower()
-    pills = [_pill(c) for c in labels if c.strip().lower() != q]
-    return pills[:2] or DEFAULT_FOLLOWUPS
+    if fees.wants_award(question):
+        labels = [c for c in labels if "scholarship" not in c.lower()]
+    return [_pill(c) for c in labels if c.lower() != q][:2] or DEFAULT_FOLLOWUPS
 
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -230,10 +244,6 @@ def matched_school_files(question: str) -> list:
     return [index[s] for s in stems if s in index]
 
 
-FEE_WORDS = re.compile(
-    r"\bfee\b|\bfees\b|\bcost\b|\bcosts\b|how much|tuition|hostel|\bkharcha\b|kitni|"
-    r"scholarship|concession|waiver|stipend|price|afford|instal?ment|\bemi\b|per semester|per year",
-    re.I)
 SCHOL_WORDS = re.compile(r"scholarship|concession|waiver|stipend|freeship|fee rebate|merit", re.I)
 
 STOPWORDS = set("the a an of to for and or in on at is are do you i me my we our how what "
@@ -288,17 +298,17 @@ def load_info(question: str, domains) -> str:
         return CORE
 
     parts = [CORE]
-    fee_q = "fees" in domains or bool(fees.match_fee_ids(q)) or bool(FEE_WORDS.search(q))
+    fee_q = "fees" in domains or fees.wants_fee(q)
     if fee_q:
         parts.append(fees.fee_menu())
     if fee_q or SCHOL_WORDS.search(q):
         parts.append(fees.scholarship_menu())
-    if "placements" in domains:
-        parts.append(sheet_text("placements.csv"))
     if "programmes" in domains or "admissions" in domains:
         parts.append(sheet_text("programmes.csv"))
+    phd = bool(re.search(r"\bph\.? ?d\b|doctoral|पीएचडी", q, re.I))
+    if phd:
         parts.append(sheet_text("phd_seats.csv"))
-    if "admissions" in domains:
+    if "admissions" in domains or phd:
         parts.append(sheet_text("dates.csv"))
     parts = [p for p in parts if p]
 
@@ -314,13 +324,19 @@ def load_info(question: str, domains) -> str:
     # so the whole context stays within the limit.
     room = max(0, limit - len(core_and_sheets) - len("\n\n=== KNOWLEDGE ===\n"))
 
-    if schools:
+    if phd:
+        index = _knowledge_index()
+        knowledge = "\n\n".join(_read_file(index[s]) for s in ("ph_d_research", "brochure_admissions") if s in index)
+    elif schools:
         knowledge = "\n\n".join(_read_file(fp) for fp in schools)
     elif domains:
+        # programmes.csv already lists every course. The school pages are only
+        # loaded when a school or course is named.
         files = []
         for d in domains:
-            files.extend(sorted(glob.glob(os.path.join(KNOWLEDGE_DIR, d, "*.txt"))))
-        knowledge = "\n\n".join(_read_file(fp) for fp in files)
+            if d != "programmes":
+                files.extend(sorted(glob.glob(os.path.join(KNOWLEDGE_DIR, d, "*.txt"))))
+        knowledge = "\n\n".join(_read_file(fp) for fp in files) or _rare_word_paragraphs(q, min(RARE_WORD_BUDGET, room))
     else:
         knowledge = _rare_word_paragraphs(q, min(RARE_WORD_BUDGET, room))
 
@@ -337,81 +353,6 @@ RAW_URL = re.compile(r"(?:https?://|www\.)\S+|\b(?:tel|mailto):\S+", re.I)
 EMPTY = {"", "none", "null", "n/a", "na", "nil", "-", "--", "not available", "unknown"}
 MAX_SECTIONS = 6
 BUTTON_LABELS = {"apply now", "view course", "view details", "call admissions", "get directions"}
-
-MONEY_WORD = re.compile(
-    r"₹|\brs\.?|\binr\b|\brupees?\b|\blakhs?\b|\blac\b|\bcrores?\b|\blpa\b|\bthousand\b|"
-    r"\bhundred\b|हज़ार|हजार|लाख|करोड़", re.I)
-AMOUNT_K = re.compile(r"\b\d+\s*k\b", re.I)
-FEE_NEAR = re.compile(r"(fee|fees|cost|tuition|charge|price|hostel|total)", re.I)
-NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
-WORDED_MONEY = re.compile(r"lakhs?|\blac\b|crores?|thousand|hundred|हज़ार|हजार|लाख|करोड़", re.I)
-PCT = re.compile(r"(\d+)\s*%")
-
-
-def _digits(s: str) -> set:
-    return {re.sub(r"[^\d]", "", n) for n in NUM.findall(s or "")} - {""}
-
-
-def _sentences(text: str) -> list:
-    out = []
-    for line in (text or "").split("\n"):
-        line = line.strip()
-        if not line:
-            out.append("")
-            continue
-        out.extend(s for s in re.split(r"(?<=[.!?])\s+", line))
-    return out
-
-
-@functools.lru_cache(maxsize=1)
-def _allowed_money_text() -> str:
-    """Amounts the model is allowed to echo: everything in placements.csv and
-    dates.csv (plus the user's own words, added per call)."""
-    return sheet_text("placements.csv") + "\n" + sheet_text("dates.csv")
-
-
-def _scrub_sentence_money(sent: str, allowed: set, user_digits: set, user_worded: bool) -> bool:
-    """True to KEEP the sentence. Drops a sentence that states a money amount not
-    found in placements/dates or typed by the user."""
-    money = bool(MONEY_WORD.search(sent) or AMOUNT_K.search(sent)
-                 or (NUM.search(sent) and FEE_NEAR.search(sent)))
-    if not money:
-        return True
-    for n in _digits(sent):
-        if n not in allowed and n not in user_digits:
-            return False
-    # a worded amount ("seventy five thousand", "1.6 lakh") the user did not type
-    if WORDED_MONEY.search(sent) and not user_worded:
-        return False
-    # a bare money word ("costs a few lakh", "₹") with no number the user typed
-    if (MONEY_WORD.search(sent) or AMOUNT_K.search(sent)) and not _digits(sent) \
-            and not (user_worded and WORDED_MONEY.search(sent)):
-        return False
-    return True
-
-
-def _scrub(text: str, context: str, user_text: str) -> str:
-    """Remove sentences that state an ungrounded money amount or percentage."""
-    allowed = _digits(_allowed_money_text())
-    user_digits = _digits(user_text)
-    user_worded = bool(WORDED_MONEY.search(user_text or ""))
-    ctx_pcts = set(PCT.findall(context or "")) | set(PCT.findall(user_text or ""))
-
-    kept = []
-    for sent in _sentences(text):
-        if sent == "":
-            kept.append("")
-            continue
-        if not _scrub_sentence_money(sent, allowed, user_digits, user_worded):
-            continue
-        pcts = PCT.findall(sent)
-        if pcts and any(p not in ctx_pcts for p in pcts):
-            continue
-        kept.append(sent)
-    # rejoin, collapsing blank runs
-    out = re.sub(r"\n{3,}", "\n\n", "\n".join(kept)).strip()
-    return out
-
 
 def _text(value) -> str:
     if not isinstance(value, str):
@@ -439,83 +380,139 @@ def _button(label, url, context: str) -> str:
     return f"[{label}]({url})"
 
 
-def _model_section(item, context: str, user_text: str) -> str:
+def _model_section(item, context: str, user_text: str, no_numbers: bool) -> str:
+    """One section from the model. A fact is dropped if guard.py rejects it."""
     if not isinstance(item, dict):
         return ""
-    title = _text(item.get("title"))
+    title = guard.clean(_text(item.get("title")), context, user_text, no_numbers=no_numbers)
     if not title:
         return ""
-    blocks = [f"**{_text(item.get('emoji'))} {title}".strip() + "**"]
-    fact_lines = []
-    for fact in (item.get("facts") if isinstance(item.get("facts"), list) else [])[:5]:
-        if not isinstance(fact, dict):
-            continue
+    facts = [f for f in (item.get("facts") or []) if isinstance(f, dict)][:5] \
+        if isinstance(item.get("facts"), list) else []
+    lines = []
+    for fact in facts:
         label, value = _text(fact.get("label")), _text(fact.get("value"))
-        if label and value:
-            fact_lines.append(f"{label}: {value}")
-        elif value:
-            fact_lines.append(value)
-    if fact_lines:
-        blocks.append("\n".join(fact_lines))
+        line = f"{label}: {value}" if label and value else value
+        if line and guard.clean(line, context, user_text, no_numbers=no_numbers) == line:
+            lines.append(line)
+    if facts and not lines:
+        return ""
+    blocks = [f"**{title}**"]
+    if lines:
+        blocks.append("\n".join(lines))
     button = _button(item.get("link_label"), item.get("link_url"), context)
     if button:
         blocks.append(button)
-    body = "\n\n".join(blocks)
-    return _scrub(body, context, user_text)
+    return "\n\n".join(blocks)
 
 
-def build_answer(data: dict, context: str, question: str, forced_fee_ids: list) -> str:
-    """Turn the model's JSON into screen text: its prose is scrubbed of ungrounded
-    money and percentages; fee and scholarship sections are built from the CSV."""
+_LEAD = {
+    "fee": ("Here is what SRHU lists on its website.", "SRHU ki website par yeh fees di gayi hai.",
+            "SRHU की वेबसाइट पर यह फीस दी गई है।"),
+    "hold": ("I don't have a confirmed fee for this yet.", "Iski confirmed fees abhi mere paas nahi hai.",
+             "इसकी पक्की फीस अभी मेरे पास नहीं है।"),
+    "award": ("Here is what SRHU's scholarship policy says.", "SRHU ki scholarship policy yeh kehti hai.",
+              "SRHU की छात्रवृत्ति नीति यह कहती है।"),
+    "claim": ("I can't confirm that amount. Please check it with SRHU admissions.",
+              "Main is amount ko confirm nahi kar sakta. SRHU admissions se check karein.",
+              "मैं इस राशि की पुष्टि नहीं कर सकता। कृपया SRHU एडमिशन से पूछें।"),
+}
+_HINGLISH = re.compile(
+    r"\b(kitn[aie]|kya|hai|hain|batao|bataiye|mein|kaise|chahiye|kaun ?sa|konsa|mer[aie]|sabse|sakta|sakti|milega|milegi)\b", re.I)
+
+
+def _lead(kind: str, question: str) -> str:
+    en, hinglish, hindi = _LEAD[kind]
+    if re.search(r"[\u0900-\u097F]", question or ""):
+        return hindi
+    return hinglish if _HINGLISH.search(question or "") else en
+
+
+def _contact_line() -> str:
+    return f"SRHU admissions: {ADMISSIONS_PHONE} or {ADMISSIONS_EMAIL}"
+
+
+def build_answer(data: dict, context: str, question: str, domains: list = None) -> tuple:
+    """(screen text, fee ids shown). Anything with a checked number comes from
+    fees.py. The model's own text is added only where it is still needed."""
     if not isinstance(data, dict):
-        return ""
-    scope = (data.get("scope") or "srhu").lower()
-    intro = _scrub(_text(data.get("intro")), context, question)
-    tip = _scrub(_text(data.get("tip")), context, question)
+        data = {}
+    q, named = question or "", fees.match_fee_ids(question)
+    on_topic = set(domains or [])
+    phd_apply = bool(re.search(r"\bph\.? ?d\b|doctoral|पीएचडी", q, re.I)
+                     and re.search(r"appl|form|last date|deadline|entrance|exam", q, re.I))
+    award = fees.wants_award(q)
+    money = fees.wants_fee(q) and not award
+    cards, shown = [], []
 
-    if scope == "general":
-        # No section, link, fee, rank or date for a general answer.
-        return "\n\n".join(b for b in (intro, tip) if b)
+    if money:
+        filt = fees.filter_from_question(q)
+        if phd_apply:
+            cards.append(fees.render_phd_application())
+        elif filt and not named:
+            shown = fees.apply_fee_filter(filt)
+            if shown:
+                cards += [_lead("fee", q), fees.render_fee_list(shown)]
+            else:
+                cards.append("No course with a confirmed full fee matches that. " + _contact_line())
+        else:
+            rows = fees.fees_by_id()
+            wanted = named or [i for i in (data.get("fee_ids") or []) if isinstance(i, str) and i in rows]
+            shown = list(dict.fromkeys(wanted))[:9]
+            if shown:
+                priced = any(rows[i]["status"] in ("verified", "single_source") for i in shown)
+                cards += [_lead("fee" if priced else "hold", q), fees.render_fees(shown)]
+            elif fees.user_states_amount(q):
+                cards += [_lead("claim", q), _contact_line()]
+    if award:
+        cards += [_lead("award", q), fees.render_awards(q)]
+    if fees.wants_package(q):
+        cards.append(fees.render_packages(q))
+    facts = fees.render_course_facts(named) if fees.wants_course_facts(q) and not money else ""
+    if facts:
+        cards.append(facts)
+    if phd_apply and not money:
+        cards.append(fees.render_phd_application())
 
-    blocks = [intro] if intro else []
+    # The model's text is not needed when the question was only about money, or
+    # only about the seats and eligibility of a named course.
+    only_cards = bool(cards) and (
+        (money and fees.user_states_amount(q)) or (money and not on_topic & {"placements", "campus", "why"}) or (award and not on_topic - {"fees", "programmes"})
+        or bool(facts)
+        or (phd_apply and re.search(r"last date|deadline|closing|\bwhen\b", q, re.I)
+            and not re.search(r"entrance|exam|eligib|document|seat", q, re.I)))
+    general = (data.get("scope") or "").lower() == "general" and not cards and not on_topic
+    scope = "general" if general else "srhu"
 
-    # Fee ids: model's, plus any course the question named (even if it forgot),
-    # plus the filter, all restricted to real rows and de-duplicated.
-    fee_by_id = fees.fees_by_id()
-    ids, seen = [], set()
-    for src in (data.get("fee_ids") or [], forced_fee_ids,
-                fees.apply_fee_filter(data.get("fee_filter")) if data.get("fee_filter") else []):
-        for i in src:
-            if i in fee_by_id and i not in seen:
-                seen.add(i)
-                ids.append(i)
-    for pid in ids[:MAX_SECTIONS]:
-        blocks.append(fees.render_fee(pid))
-    if data.get("fee_filter") and ids:
-        blocks.append("Courses whose fee SRHU has not yet confirmed are not in this list.")
+    intro = tip = ""
+    sections = []
+    if not only_cards:
+        strict = bool(cards) and (money or award)
+        intro = guard.clean(_text(data.get("intro")), context, q, scope, strict)
+        tip = guard.clean(_text(data.get("tip")), context, q, scope, strict)
+        if not general and isinstance(data.get("sections"), list):
+            sections = [_model_section(i, context, q, strict) for i in data["sections"][:MAX_SECTIONS]]
+    sections = [s for s in sections if s]
 
-    sch_by_id = fees.scholarships_by_id()
-    for sid in (data.get("scholarship_ids") or []):
-        if sid in sch_by_id:
-            blocks.append(fees.render_scholarship(sid))
-
-    for item in (data.get("sections") if isinstance(data.get("sections"), list) else [])[:MAX_SECTIONS]:
-        sec = _model_section(item, context, question)
-        if sec:
-            blocks.append(sec)
-
-    if tip:
-        blocks.append(tip)
-    return "\n\n".join(b for b in blocks if b)
+    notes = []
+    if not cards and not general and (fees.wants_course_facts(q) or re.search(r"\d\s*(%|percent)", q)):
+        said = " ".join([intro, tip, *sections])
+        if "confirming the minimum" not in said.lower():
+            notes.append(fees.marks_on_hold_note(said))
+    if general and not intro:
+        intro = "I can't answer that one well. I can help with courses, admissions and campus life at SRHU."
+    if not general and not cards and not intro and not sections:
+        intro = "I don't have a confirmed answer for that. " + _contact_line()
+        tip = ""
+    return "\n\n".join(b for b in [intro, *cards, *sections, *notes, tip] if b), shown
 
 
-def parse_and_build(raw: str, context: str, question: str, forced_fee_ids: list) -> str:
+def parse_answer(raw: str) -> dict:
     try:
-        raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", (raw or "").strip())
-        data = json.loads(raw)
+        data = json.loads(re.sub(r"^```(?:json)?\s*|\s*```$", "", (raw or "").strip()))
     except ValueError:
-        return ""
-    return build_answer(data, context, question, forced_fee_ids)
+        return {}
+    return data if isinstance(data, dict) else {}
 
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -523,7 +520,7 @@ def parse_and_build(raw: str, context: str, question: str, forced_fee_ids: list)
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 DOMAIN_HINTS = {
     "fees": re.compile(
-        r"\bfee\b|\bfees\b|\bcost\b|\bcosts\b|how much|tuition|hostel (charge|fee|cost|ka kharcha)|"
+        r"\bfee\b|\bfees\b|\bcost\b|\bcosts\b|tuition|hostel (charge|fee|cost|ka kharcha)|"
         r"scholarship|concession|waiver|stipend|\bkharcha\b|kitni fees|kitne (paise|rupee)|price|"
         r"afford|instal?ment|\bemi\b|per semester|per year|cheapest|under \d", re.I),
     "admissions": re.compile(
@@ -557,7 +554,10 @@ FOLLOWUP_START = re.compile(
 
 def domain_hits(question: str) -> list:
     q = question or ""
-    return [d for d, pat in DOMAIN_HINTS.items() if pat.search(q)][:2]
+    hits = [d for d, pat in DOMAIN_HINTS.items() if pat.search(q)]
+    if fees.wants_fee(q) and "fees" not in hits:
+        hits.insert(0, "fees")
+    return hits[:2]
 
 
 def _last_domain(history: list) -> str:
@@ -655,6 +655,22 @@ def ask_gemini(instructions: str, messages: list) -> str:
     return response.text
 
 
+def _with_topic(question: str, history: list, primary: str) -> str:
+    """'what about MCA?' after a fee question is a fee question. 'and the first
+    semester?' after a BCA fee answer is about BCA."""
+    q = question or ""
+    if primary != "fees" or not FOLLOWUP_START.match(q):
+        return q
+    last = next((m for m in reversed(history or []) if m.get("role") == "assistant"), {})
+    if not fees.wants_fee(q) and not fees.wants_award(q):
+        previous = next((m["content"] for m in reversed(history or []) if m.get("role") == "user"), "")
+        q += " scholarship" if fees.wants_award(previous) else " fees"
+    if not fees.match_fee_ids(q) and last.get("fee_ids"):
+        names = [fees.fees_by_id()[i]["programme"] for i in last["fee_ids"][:2] if i in fees.fees_by_id()]
+        q += " " + " ".join(names)
+    return q
+
+
 def find_best_answer(question: str, history: list = None, domain_hint: str = None, ask=None) -> dict:
     """`ask` lets tests inject a fake model (instructions, messages) -> raw JSON str.
     Returns the answer plus the resolved domain and the fee ids shown, so the caller
@@ -663,9 +679,8 @@ def find_best_answer(question: str, history: list = None, domain_hint: str = Non
         return _reply("The chatbot is not set up yet: the API key is missing.")
 
     primary, domains = _resolve_domains(question, history, domain_hint)
-    followups = _followups(primary if primary in DOMAINS else "programmes", question)
-    forced_fee_ids = fees.match_fee_ids(question) if (
-        "fees" in domains or FEE_WORDS.search(question or "")) else []
+    followups = _followups(primary, question, fees.match_fee_ids(question))
+    asked = _with_topic(question, history, primary)
     try:
         context = load_info(question, domains)
         instructions = f"{RULES}\nToday's date: {today():%A, %d %B %Y}\n\nINFORMATION:\n{context}"
@@ -673,13 +688,18 @@ def find_best_answer(question: str, history: list = None, domain_hint: str = Non
         messages = [{"role": m["role"], "content": m["content"].strip()} for m in recent]
         if ask is None:
             ask = ask_gpt if OPENAI_API_KEY else ask_gemini
-
-        answer = parse_and_build(ask(instructions, messages), context, question, forced_fee_ids)
-        if not answer:
-            return _fallback_reply()
-        return _reply(answer, followups,
-                      domain=primary if primary in DOMAINS else None,
-                      fee_ids=forced_fee_ids)
+        try:
+            data = parse_answer(ask(instructions, messages))
+        except Exception as e:
+            # Fee, scholarship and seat answers do not need the model, so they
+            # still work when the AI service is down.
+            print("Chatbot error:", e)
+            data = {}
+            if not (fees.wants_fee(asked) or fees.wants_award(asked) or fees.wants_package(asked)
+                    or (fees.wants_course_facts(asked) and fees.match_fee_ids(asked))):
+                return _reply("Sorry, something went wrong. Please try again.")
+        answer, shown = build_answer(data, context, asked, domains)
+        return _reply(answer, followups, domain=primary if primary in DOMAINS else None, fee_ids=shown)
     except Exception as e:
         print("Chatbot error:", e)
         return _reply("Sorry, something went wrong. Please try again.")

@@ -386,7 +386,7 @@ Explore The Program
 [link: https://srhu.edu.in/b-sc-hons-microbiology/]
 Duration
 Eligibility
-10+2 with Science (PCB), minimum 50% marks (45% for SC/ST)
+10+2 with Science (PCB), minimum marks to be confirmed by SRHU admissions
 Undergraduate program
 B.Sc. Biotechnology
 B.Sc. (Hons.) Biotechnology / B.Sc. (Hons.) Biotechnology with Research
@@ -403,7 +403,7 @@ Explore The Program
 [link: https://srhu.edu.in/b-sc-biotechnology/]
 Duration
 Eligibility
-10+2 with Science (PCB/PCM), minimum 50% marks (45% for SC/ST)
+10+2 with Science (PCB/PCM), minimum marks to be confirmed by SRHU admissions
 Undergraduate program
 B.Sc. Food Science & Technology
 B.Sc. (Hons.) Food Science & Technology / B.Sc. (Hons.) with Research
@@ -434,7 +434,7 @@ Explore The Program
 [link: https://srhu.edu.in/m-sc-microbiology/]
 Duration
 Eligibility
-B.Sc. with relevant biological sciences subjects, minimum 50% marks
+B.Sc. with relevant biological sciences subjects, minimum marks to be confirmed by SRHU admissions
 Postgraduate program
 M.Sc. Biochemistry
 Focused on molecular and clinical aspects of biochemistry, the programme provides opportunities in biochemical/molecular/clinical & diagnostic / pharmaceutical industries.
@@ -450,7 +450,7 @@ Explore The Program
 [link: https://srhu.edu.in/m-sc-biochemistry/]
 Duration
 Eligibility
-B.Sc. with relevant biological sciences subjects, minimum 50% marks
+B.Sc. with relevant biological sciences subjects, minimum marks to be confirmed by SRHU admissions
 Postgraduate program
 M.Sc. Biotechnology
 A research-oriented programme offering specialised exposure to molecular biology, genetic engineering, bioprocessing, bioinformatics & computational biology, genomics, and translational biotechnology.
@@ -466,7 +466,7 @@ Explore The Program
 [link: https://srhu.edu.in/m-sc-biotechnology/]
 Duration
 Eligibility
-B.Sc. with relevant biological sciences subjects, minimum 50% marks
+B.Sc. with relevant biological sciences subjects, minimum marks to be confirmed by SRHU admissions
 Postgraduate program
 M.Sc. Environmental Sciences
 The programme addresses contemporary environmental challenges through interdisciplinary learning in sustainability, pollution control, climate science, renewable energy, and environmental management.
@@ -481,7 +481,7 @@ Explore The Program
 [link: https://srhu.edu.in/m-sc-environmental-sciences/]
 Duration
 Eligibility
-B.Sc. with relevant sciences subjects, minimum 50% marks
+B.Sc. with relevant sciences subjects, minimum marks to be confirmed by SRHU admissions
 Postgraduate program
 M.Sc. Pharmaceutical Chemistry
 Designed to bridge chemistry and pharmaceutical sciences, the programme offers expertise in medicinal chemistry, drug discovery, formulation science, quality control, and regulatory affairs.
@@ -495,7 +495,7 @@ Explore The Program
 [link: https://srhu.edu.in/msc-pharmaceutical-chemistry/]
 Duration
 Eligibility
-B.Sc. (CBZ/PCM/GCB)/ B.Pharm with Chemistry as a subject, minimum 50% marks
+B.Sc. (CBZ/PCM/GCB)/ B.Pharm with Chemistry as a subject, minimum marks to be confirmed by SRHU admissions
 Doctoral program
 Doctor of Philosophy
 (Ph.D)

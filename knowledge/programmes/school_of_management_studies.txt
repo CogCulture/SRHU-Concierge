@@ -544,7 +544,7 @@ Explore The Program
 Duration
 3-4 years
 Eligibility
-Candidate must have passed 10+2 with 50% marks in aggregate with English as an
+Candidate must have passed 10+2 minimum marks to be confirmed by SRHU admissions with English as an
 essential
 subject.
 Undergraduate program
@@ -565,7 +565,7 @@ Program
 Duration
 3-4 years
 Eligibility
-Candidate must have passed 10+2 with 50% marks in aggregate with English as an
+Candidate must have passed 10+2 minimum marks to be confirmed by SRHU admissions with English as an
 essential subject.
 Undergraduate program
 Bachelor of Commerce
@@ -585,7 +585,7 @@ Programs
 Duration
 3-4 years
 Eligibility
-10+2 with Commerce, Economics, Mathematics, or Computer Science, minimum 50% marks, and
+10+2 with Commerce, Economics, Mathematics, or Computer Science, minimum marks to be confirmed by SRHU admissions, and
 English as a compulsory subject.
 Doctoral program
 Doctor of Philosophy

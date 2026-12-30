@@ -116,6 +116,26 @@ def clean_text(soup, url: str, drop_durations: bool) -> str:
     return "\n".join(_drop_stat_pairs(lines))
 
 
+# Minimum marks that differ between the website and the prospectus. Until SRHU
+# confirms them, the number is replaced. sheets/programmes.csv holds the rest.
+TBC = "minimum marks to be confirmed by SRHU admissions"
+_MARKS = r"(?:with |obtained )?(?:at least |a |an aggregate of )?(?:minimum |min\.? )?(?:of )?\d{2}\s*%(?: aggregate)? ?(?:marks|aggregate)?(?: in aggregate)?(?: or equivalent CGPA)?(?: \(\d{2}% for [^)]*\))?"
+HELD_MARKS = {
+    "school-of-biosciences": re.compile(r"^(10\+2 with Science|B\.Sc\. ).*\d{2}\s*%"),
+    "school-of-management-studies": re.compile(r"10\+2.*\d{2}\s*%"),
+    "school-of-science-technology": re.compile(r"Bachelor.s Degree in Engineering.*\d{2}\s*%"),
+    "school-of-pharmaceutical-sciences": re.compile(r"Diploma in Pharmacy.*\d{2}\s*%"),
+}
+
+
+def hold_marks(text: str, slug: str) -> str:
+    """Replaces a disputed minimum percentage with 'to be confirmed'."""
+    rule = HELD_MARKS.get(slug.replace("_", "-"))
+    if not rule:
+        return text
+    return "\n".join(re.sub(_MARKS, TBC, ln, count=1) if rule.search(ln) else ln for ln in text.split("\n"))
+
+
 def _lines(text: str) -> list:
     return [ln.strip() for ln in text.split("\n") if ln.strip()]
 
@@ -153,6 +173,7 @@ def main():
     per_domain = {}
     for domain, url, text in results:
         body = "\n".join(ln for ln in _lines(text) if ln not in common)
+        body = hold_marks(body, slug_for(url))
         folder = path(os.path.join("knowledge", domain))
         os.makedirs(folder, exist_ok=True)
         with open(os.path.join(folder, slug_for(url) + ".txt"), "w", encoding="utf-8") as f:

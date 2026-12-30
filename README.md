@@ -38,7 +38,9 @@ names live in `config.py` and are intentionally not changed here.
 | `app.py` | Streamlit UI. All colours/fonts come from `theme.py`; it holds no hex of its own. Caps questions per session and length. |
 | `theme.py` | The single source of brand colours and fonts (measured from srhu.edu.in). |
 | `fees.py` | Fees and scholarships, built by code from the CSVs. The model is shown only ids; `fees.py` renders the amounts. |
-| `qa_engine.py` | Routing, sparse knowledge loading, the rules prompt, and the code that scrubs model-written amounts. |
+| `qa_engine.py` | Routing, knowledge loading, the rules prompt, and putting the answer together. |
+| `guard.py` | Decides which of the model's sentences may be shown. |
+| `chat_format.py` | Lays out an answer in the chat bubble: section titles, points, notes and buttons. |
 | `get_website_text.py` | Scrapes `pages.txt` into `knowledge/<domain>/*.txt`, removing fee/scholarship lines, hostel fees, faculty counts and the H-index. Writes no CSVs. |
 | `tools/extract_brochures.py` | One-off: extracts programme text from the 2027 brochure PDFs (the PDFs are never committed). |
 | `tools/check_fees.py` | By-hand: re-checks each priced fee row against its source and moves it to `hold` if an amount is gone. Never writes a new amount. |
@@ -46,24 +48,24 @@ names live in `config.py` and are intentionally not changed here.
 | `sheets/*.csv` | Authoritative facts: fees, scholarships, programmes, placements, dates, phd_seats, conflicts. Treat as source of truth. |
 | `qa_data.json` | Home-grid copy and the pre-authored questions per domain. |
 
-## Fees and scholarships are never written by the model
+## How wrong numbers are kept out
 
-The model never sees a rupee amount or a scholarship percentage. It is given only
-the **ids, names, aliases and conditions** from `sheets/fees.csv` and
-`sheets/scholarships.csv`, it returns `fee_ids` / `scholarship_ids` (and an
-optional `fee_filter` for "cheapest" questions), and `fees.py` renders the real,
-checked numbers by `status`:
+1. **The model never sees a fee, scholarship percentage or package figure.**
+2. **`fees.py` prints them from the sheets.** It works out from the question itself
+   which course is meant, so it does not depend on the model. Fees, scholarships,
+   packages, seats and eligibility for a named course, and the PhD deadline all
+   work this way. If the question is only about fees, none of the model's text is
+   shown. These answers still work when the AI service is down.
+3. **`guard.py` checks everything else the model writes.** A sentence stays only if
+   it has no money in it (in digits, English, Hindi or Hinglish) and every number
+   in it is already in the loaded knowledge.
 
-- `verified` / `single_source`: the regular, first-period and full-course lines.
-- `hold`: "admissions is confirming this fee" — no number, ever.
-- `not_published`: SRHU does not publish it — no number.
+Fee status: `verified` and `single_source` show amounts. `hold` and `not_published`
+never do. At startup a row whose status and amounts disagree is logged and shows
+the fallback. To change a price, edit `sheets/fees.csv` by hand.
 
-Any amount or percentage the model writes in its own prose is deleted unless it is
-in `placements.csv` / `dates.csv` or the user typed it, and fees are never added
-up for the user. At startup `fees.csv` is validated strictly (a `hold` row with an
-amount, or a `regular_total` that isn't tuition + examination, logs a warning and
-renders the fallback). To change a price, edit `sheets/fees.csv` by hand — nothing
-regenerates it.
+`tests/test_wrong_numbers.py` feeds the app false amounts in many forms. Add a case
+there if you ever see a wrong number on screen.
 
 ## Refreshing the website text
 
@@ -87,7 +89,7 @@ their sources; it is **never** sent to the model. A fee that is unconfirmed is a
 To confirm a held fee, edit its row in `sheets/fees.csv`: fill the amounts and set
 `status` to `verified` (or `single_source` if only one source lists it). Run
 `python tools/check_fees.py` any time to re-check priced rows against their
-sources; it only ever moves a row **to** hold, so a wrong number cannot creep in.
+sources. It only ever moves a row **to** hold.
 
 ## Fonts
 
