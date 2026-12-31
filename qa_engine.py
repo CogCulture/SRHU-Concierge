@@ -356,6 +356,24 @@ BUTTON_LABELS = {"apply now", "view course", "view details", "call admissions", 
 MBBS_COURSE_URL = "https://srhu.edu.in/bachelor-of-medicine-and-bachelor-of-surgery/"
 BTECH_ECE_URL = "https://srhu.edu.in/b-tech-in-electronics-and-communication-engineering-ece/"
 BIOSCIENCES_COURSES_URL = "https://srhu.edu.in/school-of-biosciences/"
+BTECH_SPECIALIZATION_LINKS = (
+    (r"\bAI\s*&\s*Machine Learning\b|\bArtificial Intelligence\s*&\s*Machine Learning\b",
+     "Artificial Intelligence & Machine Learning",
+     "https://srhu.edu.in/b-tech-cse-with-specialization-in-aiml/"),
+    (r"\bData Science\s*&\s*Machine Learning\b",
+     "Data Science & Machine Learning",
+     "https://srhu.edu.in/b-tech-cse-with-specialization-in-dsml/"),
+    (r"\bCyber Security\b",
+     "Cyber Security",
+     "https://srhu.edu.in/b-tech-cse-with-specialization-in-cyber-security/"),
+    (r"\bGenerative AI\b",
+     "Generative AI",
+     "https://srhu.edu.in/b-tech-cse-with-specialization-in-generative-ai/"),
+    (r"\bCloud Computing\s*&\s*MLOps\b",
+     "Cloud Computing & MLOps",
+     "https://srhu.edu.in/b-tech-cse-with-specialization-in-cloud-computing-and-mlops/"),
+    (r"\bVLSI Design\b", "VLSI Design", BTECH_ECE_URL),
+)
 COURSE_LINKS = (
     (r"\bmbbs\b|bachelor of medicine and bachelor of surgery", "MBBS", MBBS_COURSE_URL),
     (r"\bb\.?\s*sc\.?\s*nursing\b|bachelor of science in nursing", "B.Sc. Nursing",
@@ -405,12 +423,15 @@ def _mbbs_course_link(question: str, context: str) -> str:
     return ""
 
 
-def _btech_ece_specialization(question: str, context: str, rendered: str) -> str:
-    is_specialization_question = (
+def _is_btech_specialization_question(question: str) -> bool:
+    return bool(
         re.search(r"\bb\.?\s*tech\b|\bbtech\b", question or "", re.I)
         and re.search(r"\bspeciali[sz]ation", question or "", re.I)
     )
-    if (not is_specialization_question or BTECH_ECE_URL not in context
+
+
+def _btech_ece_specialization(question: str, context: str, rendered: str) -> str:
+    if (not _is_btech_specialization_question(question) or BTECH_ECE_URL not in context
             or not re.search(r"\bVLSI Design\b", context, re.I)
             or BTECH_ECE_URL in rendered):
         return ""
@@ -428,6 +449,71 @@ def _course_links_for_label(label: str) -> list:
     return [(name, url) for pattern, name, url in COURSE_LINKS if re.search(pattern, label or "", re.I)]
 
 
+def _btech_specialization_url(value: str, context: str) -> str:
+    for pattern, _, url in BTECH_SPECIALIZATION_LINKS:
+        if re.search(pattern, value or "", re.I) and url in context:
+            return url
+    return ""
+
+
+def _btech_specialization_section(item, title, facts, context, user_text, no_numbers) -> str:
+    blocks = [f"**{title}**"]
+    seen = set()
+    has_course_links = False
+    other_lines = []
+
+    for fact in facts:
+        label, value = _text(fact.get("label")), _text(fact.get("value"))
+        line = f"{label}: {value}" if label and value else value
+        if not line or guard.clean(line, context, user_text, no_numbers=no_numbers) != line:
+            continue
+
+        normalized_label = label.casefold()
+        cse_fact = normalized_label == "cse" or (
+            re.search(r"\bCSE\b", title, re.I)
+            and normalized_label in {"specialisation", "specialisations", "specialization", "specializations"}
+        )
+        ece_fact = normalized_label == "ece" or (
+            re.search(r"\bECE\b", title, re.I)
+            and normalized_label in {"specialisation", "specializations", "specialization", "specialisations"}
+        )
+        if not (cse_fact or ece_fact):
+            other_lines.append(line)
+            continue
+
+        specializations = [
+            re.sub(r"^and\s+", "", part.strip(), flags=re.I)
+            for part in re.split(r"\s*[,;]\s*", value)
+            if part.strip()
+        ]
+        course_name = "B.Tech. CSE" if cse_fact else "B.Tech. ECE"
+        for specialization in specializations:
+            if specialization.casefold() in seen:
+                continue
+            seen.add(specialization.casefold())
+            blocks.extend((f"**{specialization}**", f"{course_name} specialisation"))
+            url = _btech_specialization_url(specialization, context)
+            if url:
+                blocks.append(f"[View course]({url})")
+                has_course_links = True
+
+    if "vlsi design" not in seen and BTECH_ECE_URL in context and re.search(
+        r"\bVLSI Design\b", context, re.I
+    ):
+        blocks.extend(("**VLSI Design**", "B.Tech. ECE specialisation",
+                       f"[View course]({BTECH_ECE_URL})"))
+        has_course_links = True
+
+    if other_lines:
+        blocks.append("\n".join(other_lines))
+
+    button = _button(item.get("link_label"), item.get("link_url"), context)
+    link_label = _text(item.get("link_label")).lower()
+    if button and not (has_course_links and link_label == "view course"):
+        blocks.append(button)
+    return "\n\n".join(blocks)
+
+
 def _model_section(item, context: str, user_text: str, no_numbers: bool) -> str:
     """One section from the model. A fact is dropped if guard.py rejects it."""
     if not isinstance(item, dict):
@@ -435,8 +521,17 @@ def _model_section(item, context: str, user_text: str, no_numbers: bool) -> str:
     title = guard.clean(_text(item.get("title")), context, user_text, no_numbers=no_numbers)
     if not title:
         return ""
-    facts = [f for f in (item.get("facts") or []) if isinstance(f, dict)][:5] \
+    btech_specializations = (
+        _is_btech_specialization_question(user_text)
+        and re.search(r"\bb\.?\s*tech\b|\bbtech\b", title, re.I)
+    )
+    fact_limit = 10 if btech_specializations else 5
+    facts = [f for f in (item.get("facts") or []) if isinstance(f, dict)][:fact_limit] \
         if isinstance(item.get("facts"), list) else []
+    if btech_specializations:
+        return _btech_specialization_section(
+            item, title, facts, context, user_text, no_numbers
+        )
     lines = []
     has_course_links = False
     has_bpharm = any(course == "B.Pharm." for course, _ in _course_links_for_label(title))

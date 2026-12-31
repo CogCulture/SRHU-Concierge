@@ -165,7 +165,8 @@ class TestCourseLinks(unittest.TestCase):
         self.assertIn("B.Tech. CSE", text)
         self.assertIn("B.Tech. ECE", text)
         self.assertIn("VLSI Design", text)
-        self.assertNotIn("[View course](", text)
+        self.assertEqual(text.count("[View course]("), 1)
+        self.assertIn(f"[View course]({qe.BTECH_ECE_URL})", text)
 
     def test_btech_answer_with_ece_vlsi_does_not_add_a_floating_button(self):
         context = (
@@ -189,6 +190,53 @@ class TestCourseLinks(unittest.TestCase):
         self.assertIn("B.Tech. ECE", text)
         self.assertIn("VLSI Design", text)
         self.assertNotIn("[View course](", text)
+
+    def test_btech_specializations_keep_the_structured_layout(self):
+        cse = (
+            "Artificial Intelligence & Machine Learning, Data Science & Machine Learning, "
+            "Cyber Security, Generative AI, and Cloud Computing & MLOps"
+        )
+        context = (
+            "B.Tech. specialisations in Computer Science & Engineering and "
+            f"Electronics & Communication Engineering. CSE: {cse}. ECE: VLSI Design. "
+            f"{qe.BTECH_ECE_URL} https://srhu.edu.in/school-of-science-technology/ "
+            + " ".join(url for _, _, url in qe.BTECH_SPECIALIZATION_LINKS)
+        )
+        text, _ = qe.build_answer(
+            {
+                **SRHU,
+                "intro": (
+                    "SRHU offers B.Tech. specialisations in Computer Science & Engineering "
+                    "and Electronics & Communication Engineering."
+                ),
+                "sections": [{
+                    "title": "B.Tech. specialisations",
+                    "facts": [
+                        {"label": "CSE", "value": cse},
+                        {"label": "ECE", "value": "VLSI Design"},
+                    ],
+                    "link_label": "View course",
+                    "link_url": qe.BTECH_ECE_URL,
+                }],
+                "tip": (
+                    "Explore the programmes on the SRHU School of Science & Technology website."
+                ),
+            },
+            context,
+            "Which B.Tech specialisations do you offer?",
+            ["programmes"],
+        )
+        self.assertIn("**B.Tech. specialisations**", text)
+        self.assertIn("**Artificial Intelligence & Machine Learning**", text)
+        self.assertIn("**Data Science & Machine Learning**", text)
+        self.assertIn("**Cyber Security**", text)
+        self.assertIn("**Generative AI**", text)
+        self.assertIn("**Cloud Computing & MLOps**", text)
+        self.assertIn("**VLSI Design**", text)
+        self.assertEqual(text.count("[View course]("), len(qe.BTECH_SPECIALIZATION_LINKS))
+        for _, _, url in qe.BTECH_SPECIALIZATION_LINKS:
+            self.assertIn(f"[View course]({url})", text)
+        self.assertIn("Explore the programmes on the SRHU School of Science & Technology website.", text)
 
     def test_pcb_options_include_a_course_link_for_each_listed_programme(self):
         facts = [
