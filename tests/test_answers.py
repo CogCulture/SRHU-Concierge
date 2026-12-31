@@ -99,13 +99,104 @@ class TestCourseLinks(unittest.TestCase):
         )
         self.assertNotIn("[View course](", text)
 
+    def test_btech_specializations_keep_the_existing_answer_interface(self):
+        answer_data = {
+            **SRHU,
+            "intro": (
+                "SRHU offers B.Tech CSE and ECE specialisations. "
+                "You can view the programmes on the School of Science & Technology page."
+            ),
+        }
+        school_url = "https://srhu.edu.in/school-of-science-technology/"
+        text, _ = qe.build_answer(
+            answer_data,
+            f"B.Tech CSE and ECE specialisations. {school_url}",
+            "Which B.Tech specialisations do you offer?",
+            ["programmes"],
+        )
+        self.assertIn("B.Tech CSE and ECE specialisations", text)
+        self.assertIn("You can view the programmes", text)
+        self.assertNotIn("[View course](", text)
+
+    def test_btech_existing_course_link_is_not_duplicated(self):
+        course_url = "https://srhu.edu.in/b-tech-in-electronics-and-communication-engineering-ece/"
+        answer_data = {
+            **SRHU,
+            "intro": "SRHU offers B.Tech ECE VLSI Design specialisation.",
+            "sections": [{
+                "title": "B.Tech ECE",
+                "facts": [],
+                "link_label": "View course",
+                "link_url": course_url,
+            }],
+        }
+        text, _ = qe.build_answer(
+            answer_data,
+            f"B.Tech ECE VLSI Design specialisation {course_url}",
+            "Which B.Tech specialisation do you offer?",
+            ["programmes"],
+        )
+        self.assertEqual(text.count("[View course]("), 1)
+        self.assertIn(f"[View course]({course_url})", text)
+
+    def test_btech_specializations_include_missing_ece_vlsi(self):
+        context = (
+            "B.Tech. CSE specialisations include Artificial Intelligence & Machine Learning "
+            "and Cyber Security. B.Tech. Electronics & Communication Engineering (ECE). "
+            "Specialisation: VLSI Design. "
+            f"[link: {qe.BTECH_ECE_URL}]"
+        )
+        text, _ = qe.build_answer(
+            {
+                **SRHU,
+                "intro": "SRHU offers these B.Tech. CSE specialisations.",
+                "sections": [{
+                    "title": "B.Tech. CSE",
+                    "facts": [{
+                        "label": "Specialisations",
+                        "value": "Artificial Intelligence & Machine Learning; Cyber Security",
+                    }],
+                }],
+            },
+            context,
+            "Which B.Tech specialisations do you offer?",
+            ["programmes"],
+        )
+        self.assertIn("B.Tech. CSE", text)
+        self.assertIn("B.Tech. ECE", text)
+        self.assertIn("VLSI Design", text)
+        self.assertNotIn("[View course](", text)
+
+    def test_btech_answer_with_ece_vlsi_does_not_add_a_floating_button(self):
+        context = (
+            "B.Tech. CSE specialisations include Artificial Intelligence & Machine Learning. "
+            "B.Tech. Electronics & Communication Engineering (ECE), VLSI Design. "
+            f"[link: {qe.BTECH_ECE_URL}]"
+        )
+        text, _ = qe.build_answer(
+            {
+                **SRHU,
+                "intro": (
+                    "B.Tech. CSE offers Artificial Intelligence & Machine Learning. "
+                    "B.Tech. ECE offers VLSI Design."
+                ),
+            },
+            context,
+            "Which B.Tech specialisations do you offer?",
+            ["programmes"],
+        )
+        self.assertIn("B.Tech. CSE", text)
+        self.assertIn("B.Tech. ECE", text)
+        self.assertIn("VLSI Design", text)
+        self.assertNotIn("[View course](", text)
+
     def test_pcb_options_include_a_course_link_for_each_listed_programme(self):
-        links = [url for _, _, url in qe.COURSE_LINKS]
         facts = [
             {"label": "MBBS", "value": "Admission via NEET UG merit"},
             {"label": "B.Sc. Nursing", "value": "Four years; Physics, Chemistry, Biology and English"},
             {"label": "B.Pharm.", "value": "Four years; Physics, Chemistry, Maths or Biology, and English"},
             {"label": "Bachelor of Physiotherapy (BPT)", "value": "10+2 PCB and English"},
+            {"label": "B.Sc. Medical Technology", "value": "Laboratory, Radiography and Radiotherapy options; PCB required"},
             {"label": "B.Sc. Biotechnology / Microbiology", "value": "10+2 PCB and English"},
         ]
         context = "Options after 12th with PCB " + " ".join(
@@ -117,9 +208,18 @@ class TestCourseLinks(unittest.TestCase):
             "Options after 12th with PCB",
             False,
         )
-        self.assertEqual(text.count("[View course]("), 6)
-        for url in links:
+        self.assertEqual(text.count("[View course]("), len(facts))
+        self.assertEqual(text.count("**Options after 12th with PCB**"), 1)
+        self.assertNotIn("**MBBS**", text)
+        individual_urls = [
+            url for _, name, url in qe.COURSE_LINKS
+            if name not in ("B.Sc. Biotechnology", "B.Sc. Microbiology")
+        ]
+        for url in individual_urls:
             self.assertIn(f"[View course]({url})", text)
+        self.assertIn(f"[View course]({qe.BIOSCIENCES_COURSES_URL})", text)
+        self.assertNotIn("[View course](https://srhu.edu.in/b-sc-biotechnology/)", text)
+        self.assertNotIn("[View course](https://srhu.edu.in/b-sc-hons-microbiology/)", text)
 
     def test_bpharm_section_does_not_show_apply_now(self):
         course_url = dict((name, url) for _, name, url in qe.COURSE_LINKS)["B.Pharm."]

@@ -883,6 +883,25 @@ _APP_CSS = f"""
     font-size: 12.3px;
     color: var(--srhu-muted);
   }}
+  .srhu-pt-value .srhu-course-link {{
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 7px 4px 0 0;
+    padding: 3px 10px;
+    border: 1px solid var(--srhu-blue);
+    border-radius: 999px;
+    background: var(--srhu-tint);
+    color: var(--srhu-blue) !important;
+    font-size: 11.5px;
+    line-height: 1.35;
+    text-decoration: none !important;
+    white-space: nowrap;
+  }}
+  .srhu-pt-value .srhu-course-link:hover {{
+    background: var(--srhu-blue);
+    color: {T.SURFACE} !important;
+  }}
   .srhu-pts + p, .srhu-btns + p {{
     margin-top: 14px !important;
   }}

@@ -28,15 +28,23 @@ def _inline(text: str) -> str:
     """Escapes the text, then adds bold, and makes phone numbers and emails tappable."""
     t = html.escape(text.strip())
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
-    t = _BUTTON.sub(lambda m: _link(m.group(1), html.unescape(m.group(2))), t)
+    t = _BUTTON.sub(
+        lambda m: _link(
+            m.group(1),
+            html.unescape(m.group(2)),
+            "srhu-course-link" if m.group(1).lower() == "view course" else "",
+        ),
+        t,
+    )
     t = _PHONE.sub(lambda m: f'<a class="srhu-nowrap" href="tel:{re.sub(r"[^+0-9]", "", m.group(0))}">{m.group(0)}</a>', t)
     return _EMAIL.sub(lambda m: f'<a class="srhu-nowrap" href="mailto:{m.group(0)}">{m.group(0)}</a>', t)
 
 
-def _link(label: str, url: str) -> str:
+def _link(label: str, url: str, css_class: str = "") -> str:
     if not url.startswith(("https://", "http://", "tel:", "mailto:")):
         return label
-    return f'<a href="{html.escape(url, quote=True)}" target="_blank" rel="noopener noreferrer">{label}</a>'
+    class_attr = f' class="{html.escape(css_class, quote=True)}"' if css_class else ""
+    return f'<a{class_attr} href="{html.escape(url, quote=True)}" target="_blank" rel="noopener noreferrer">{label}</a>'
 
 
 def _split_value(value: str) -> tuple:

@@ -354,6 +354,8 @@ EMPTY = {"", "none", "null", "n/a", "na", "nil", "-", "--", "not available", "un
 MAX_SECTIONS = 6
 BUTTON_LABELS = {"apply now", "view course", "view details", "call admissions", "get directions"}
 MBBS_COURSE_URL = "https://srhu.edu.in/bachelor-of-medicine-and-bachelor-of-surgery/"
+BTECH_ECE_URL = "https://srhu.edu.in/b-tech-in-electronics-and-communication-engineering-ece/"
+BIOSCIENCES_COURSES_URL = "https://srhu.edu.in/school-of-biosciences/"
 COURSE_LINKS = (
     (r"\bmbbs\b|bachelor of medicine and bachelor of surgery", "MBBS", MBBS_COURSE_URL),
     (r"\bb\.?\s*sc\.?\s*nursing\b|bachelor of science in nursing", "B.Sc. Nursing",
@@ -362,6 +364,8 @@ COURSE_LINKS = (
      "https://srhu.edu.in/bachelor-of-pharmacy/"),
     (r"\bbpt\b|\bb\.?\s*pt\b|bachelor of physiotherapy", "Bachelor of Physiotherapy (BPT)",
      "https://srhu.edu.in/bachelor-of-physiotherapy-bpt/"),
+    (r"\bb\.?\s*sc\.?\s*medical technology\b|bachelor of medical laboratory sciences",
+     "B.Sc. Medical Technology", "https://srhu.edu.in/hims-under-graduate-paramedical/"),
     (r"\bbiotechnology\b", "B.Sc. Biotechnology",
      "https://srhu.edu.in/b-sc-biotechnology/"),
     (r"\bmicrobiology\b", "B.Sc. Microbiology",
@@ -401,6 +405,25 @@ def _mbbs_course_link(question: str, context: str) -> str:
     return ""
 
 
+def _btech_ece_specialization(question: str, context: str, rendered: str) -> str:
+    is_specialization_question = (
+        re.search(r"\bb\.?\s*tech\b|\bbtech\b", question or "", re.I)
+        and re.search(r"\bspeciali[sz]ation", question or "", re.I)
+    )
+    if (not is_specialization_question or BTECH_ECE_URL not in context
+            or not re.search(r"\bVLSI Design\b", context, re.I)
+            or BTECH_ECE_URL in rendered):
+        return ""
+
+    has_ece = bool(re.search(r"\bB\.?\s*Tech\.?\s*ECE\b|Electronics\s*&\s*Communication Engineering", rendered, re.I))
+    has_vlsi = bool(re.search(r"\bVLSI Design\b", rendered, re.I))
+    if has_ece and has_vlsi:
+        return ""
+    if has_ece:
+        return "Specialisation: VLSI Design"
+    return "**B.Tech. ECE**\n\nSpecialisation: VLSI Design"
+
+
 def _course_links_for_label(label: str) -> list:
     return [(name, url) for pattern, name, url in COURSE_LINKS if re.search(pattern, label or "", re.I)]
 
@@ -414,7 +437,7 @@ def _model_section(item, context: str, user_text: str, no_numbers: bool) -> str:
         return ""
     facts = [f for f in (item.get("facts") or []) if isinstance(f, dict)][:5] \
         if isinstance(item.get("facts"), list) else []
-    blocks, lines = [f"**{title}**"], []
+    lines = []
     has_course_links = False
     has_bpharm = any(course == "B.Pharm." for course, _ in _course_links_for_label(title))
     for fact in facts:
@@ -423,17 +446,18 @@ def _model_section(item, context: str, user_text: str, no_numbers: bool) -> str:
         if line and guard.clean(line, context, user_text, no_numbers=no_numbers) == line:
             course_links = _course_links_for_label(label)
             if course_links:
-                if lines:
-                    blocks.append("\n".join(lines))
-                    lines = []
-                for course, url in course_links:
-                    blocks.extend((f"**{course}**", value, f"[View course]({url})"))
+                course_names = {course for course, _ in course_links}
+                if {"B.Sc. Biotechnology", "B.Sc. Microbiology"}.issubset(course_names):
+                    view_links = f"[View course]({BIOSCIENCES_COURSES_URL})"
+                else:
+                    view_links = " ".join(f"[View course]({url})" for _, url in course_links)
+                line = f"{label}: {value} {view_links}" if label and value else f"{value} {view_links}"
                 has_course_links = True
                 has_bpharm = has_bpharm or any(course == "B.Pharm." for course, _ in course_links)
-            else:
-                lines.append(line)
-    if facts and not lines and len(blocks) == 1:
+            lines.append(line)
+    if facts and not lines:
         return ""
+    blocks = [f"**{title}**"]
     if lines:
         blocks.append("\n".join(lines))
     button = _button(item.get("link_label"), item.get("link_url"), context)
@@ -532,12 +556,18 @@ def build_answer(data: dict, context: str, question: str, domains: list = None) 
             sections = [_model_section(i, context, q, strict) for i in data["sections"][:MAX_SECTIONS]]
     sections = [s for s in sections if s]
 
+    rendered = "\n".join(cards + sections)
+    has_view_course = bool(re.search(r"\[View course\]\(", rendered, re.I))
     course_link = _mbbs_course_link(q, context) if on_topic & {"programmes", "admissions"} else ""
-    if course_link and MBBS_COURSE_URL not in "\n".join(cards + sections):
+    if course_link and not has_view_course:
         if only_cards:
             cards.append(course_link)
         else:
             sections.append(course_link)
+
+    ece_section = _btech_ece_specialization(q, context, "\n".join([intro, *cards, *sections, tip]))
+    if ece_section:
+        sections.append(ece_section)
 
     notes = []
     if not cards and not general and (fees.wants_course_facts(q) or re.search(r"\d\s*(%|percent)", q)):
