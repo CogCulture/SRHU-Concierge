@@ -403,6 +403,9 @@ _APP_CSS = f"""
      override only wins when it outranks that. */
   .st-key-srhu_header.st-key-srhu_header {{
     background: var(--srhu-navy) !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 30 !important;
     padding: 14px 0 0 0 !important;
     margin-bottom: 0 !important;
     gap: 0 !important;
@@ -1194,8 +1197,7 @@ def render_header(view: str):
 
 
 def scroll_to_latest(turn: int):
-    """Brings the newest question to the top of the chat, so its answer is what the
-    user sees. The turn number makes the script run again for each message."""
+    """Scrolls the chat viewport to the newest answer after each exchange."""
     with st.container(key="scroll_helper"):
         st.html(
             f"""<script>
@@ -1205,12 +1207,19 @@ def scroll_to_latest(turn: int):
               const rows = document.querySelectorAll('.srhu-user-row');
               const row = rows[rows.length - 1];
               if (!row) return;
-              // Scroll only the chat area, so the header stays where it is.
               let box = row.parentElement;
-              while (box && box.scrollHeight <= box.clientHeight + 4) box = box.parentElement;
-              if (box) box.scrollBy({{top: row.getBoundingClientRect().top - box.getBoundingClientRect().top - 12, behavior: 'smooth'}});
+              while (box) {{
+                const overflowY = getComputedStyle(box).overflowY;
+                if ((overflowY === 'auto' || overflowY === 'scroll') &&
+                    box.scrollHeight > box.clientHeight + 4) break;
+                box = box.parentElement;
+              }}
+              if (box) {{
+                const offset = row.getBoundingClientRect().top - box.getBoundingClientRect().top - 12;
+                box.scrollTop += offset;
+              }}
             }};
-            setTimeout(go, 150); setTimeout(go, 600);
+            go();
             }})();
             </script>""", unsafe_allow_javascript=True)
 
@@ -1357,6 +1366,7 @@ with st.container(key="srhu_shell"):
                         f'<div class="srhu-asst-bubble"><div class="srhu-typing"><span></span><span></span><span></span></div></div>'
                         f'</div>'
                     )
+                    scroll_to_latest(len(st.session_state.messages))
 
                     user_query = st.session_state.messages[-1]["content"]
                     domain_hint = st.session_state.messages[-1].get("domain")
@@ -1401,7 +1411,7 @@ with st.container(key="srhu_shell"):
                     ):
                         submit_question(p_label)
 
-            if len(st.session_state.messages) > 2:
+            if st.session_state.messages:
                 scroll_to_latest(len(st.session_state.messages))
 
     render_bottom_ask_bar()
