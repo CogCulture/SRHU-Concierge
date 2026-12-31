@@ -353,6 +353,20 @@ RAW_URL = re.compile(r"(?:https?://|www\.)\S+|\b(?:tel|mailto):\S+", re.I)
 EMPTY = {"", "none", "null", "n/a", "na", "nil", "-", "--", "not available", "unknown"}
 MAX_SECTIONS = 6
 BUTTON_LABELS = {"apply now", "view course", "view details", "call admissions", "get directions"}
+MBBS_COURSE_URL = "https://srhu.edu.in/bachelor-of-medicine-and-bachelor-of-surgery/"
+COURSE_LINKS = (
+    (r"\bmbbs\b|bachelor of medicine and bachelor of surgery", "MBBS", MBBS_COURSE_URL),
+    (r"\bb\.?\s*sc\.?\s*nursing\b|bachelor of science in nursing", "B.Sc. Nursing",
+     "https://srhu.edu.in/b-sc-nursing/"),
+    (r"\bb\.?\s*pharm\b|bachelor of pharmacy", "B.Pharm.",
+     "https://srhu.edu.in/bachelor-of-pharmacy/"),
+    (r"\bbpt\b|\bb\.?\s*pt\b|bachelor of physiotherapy", "Bachelor of Physiotherapy (BPT)",
+     "https://srhu.edu.in/bachelor-of-physiotherapy-bpt/"),
+    (r"\bbiotechnology\b", "B.Sc. Biotechnology",
+     "https://srhu.edu.in/b-sc-biotechnology/"),
+    (r"\bmicrobiology\b", "B.Sc. Microbiology",
+     "https://srhu.edu.in/b-sc-hons-microbiology/"),
+)
 
 def _text(value) -> str:
     if not isinstance(value, str):
@@ -380,6 +394,17 @@ def _button(label, url, context: str) -> str:
     return f"[{label}]({url})"
 
 
+def _mbbs_course_link(question: str, context: str) -> str:
+    if (re.search(r"\bmbbs\b|bachelor of medicine and bachelor of surgery", question or "", re.I)
+            and MBBS_COURSE_URL in context):
+        return f"[View course]({MBBS_COURSE_URL})"
+    return ""
+
+
+def _course_links_for_label(label: str) -> list:
+    return [(name, url) for pattern, name, url in COURSE_LINKS if re.search(pattern, label or "", re.I)]
+
+
 def _model_section(item, context: str, user_text: str, no_numbers: bool) -> str:
     """One section from the model. A fact is dropped if guard.py rejects it."""
     if not isinstance(item, dict):
@@ -389,19 +414,32 @@ def _model_section(item, context: str, user_text: str, no_numbers: bool) -> str:
         return ""
     facts = [f for f in (item.get("facts") or []) if isinstance(f, dict)][:5] \
         if isinstance(item.get("facts"), list) else []
-    lines = []
+    blocks, lines = [f"**{title}**"], []
+    has_course_links = False
+    has_bpharm = any(course == "B.Pharm." for course, _ in _course_links_for_label(title))
     for fact in facts:
         label, value = _text(fact.get("label")), _text(fact.get("value"))
         line = f"{label}: {value}" if label and value else value
         if line and guard.clean(line, context, user_text, no_numbers=no_numbers) == line:
-            lines.append(line)
-    if facts and not lines:
+            course_links = _course_links_for_label(label)
+            if course_links:
+                if lines:
+                    blocks.append("\n".join(lines))
+                    lines = []
+                for course, url in course_links:
+                    blocks.extend((f"**{course}**", value, f"[View course]({url})"))
+                has_course_links = True
+                has_bpharm = has_bpharm or any(course == "B.Pharm." for course, _ in course_links)
+            else:
+                lines.append(line)
+    if facts and not lines and len(blocks) == 1:
         return ""
-    blocks = [f"**{title}**"]
     if lines:
         blocks.append("\n".join(lines))
     button = _button(item.get("link_label"), item.get("link_url"), context)
-    if button:
+    link_label = _text(item.get("link_label")).lower()
+    suppress_apply = has_bpharm and link_label == "apply now"
+    if button and not (suppress_apply or (has_course_links and link_label == "view course")):
         blocks.append(button)
     return "\n\n".join(blocks)
 
@@ -493,6 +531,13 @@ def build_answer(data: dict, context: str, question: str, domains: list = None) 
         if not general and isinstance(data.get("sections"), list):
             sections = [_model_section(i, context, q, strict) for i in data["sections"][:MAX_SECTIONS]]
     sections = [s for s in sections if s]
+
+    course_link = _mbbs_course_link(q, context) if on_topic & {"programmes", "admissions"} else ""
+    if course_link and MBBS_COURSE_URL not in "\n".join(cards + sections):
+        if only_cards:
+            cards.append(course_link)
+        else:
+            sections.append(course_link)
 
     notes = []
     if not cards and not general and (fees.wants_course_facts(q) or re.search(r"\d\s*(%|percent)", q)):

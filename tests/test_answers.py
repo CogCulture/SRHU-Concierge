@@ -82,6 +82,64 @@ class TestFeeAnswers(unittest.TestCase):
             self.assertIn("9720444666", a, q)
 
 
+class TestCourseLinks(unittest.TestCase):
+    def test_mbbs_answer_gets_official_course_link_from_context(self):
+        url = qe.MBBS_COURSE_URL
+        text, _ = qe.build_answer(
+            SRHU,
+            f"Programme: MBBS\n[link: {url}]",
+            "Tell me about the MBBS course",
+            ["programmes"],
+        )
+        self.assertIn(f"[View course]({url})", text)
+
+    def test_mbbs_link_is_not_added_when_not_in_context(self):
+        text, _ = qe.build_answer(
+            SRHU, "Programme: MBBS", "Tell me about the MBBS course", ["programmes"]
+        )
+        self.assertNotIn("[View course](", text)
+
+    def test_pcb_options_include_a_course_link_for_each_listed_programme(self):
+        links = [url for _, _, url in qe.COURSE_LINKS]
+        facts = [
+            {"label": "MBBS", "value": "Admission via NEET UG merit"},
+            {"label": "B.Sc. Nursing", "value": "Four years; Physics, Chemistry, Biology and English"},
+            {"label": "B.Pharm.", "value": "Four years; Physics, Chemistry, Maths or Biology, and English"},
+            {"label": "Bachelor of Physiotherapy (BPT)", "value": "10+2 PCB and English"},
+            {"label": "B.Sc. Biotechnology / Microbiology", "value": "10+2 PCB and English"},
+        ]
+        context = "Options after 12th with PCB " + " ".join(
+            f"{fact['label']} {fact['value']}" for fact in facts
+        )
+        text = qe._model_section(
+            {"title": "Options after 12th with PCB", "facts": facts},
+            context,
+            "Options after 12th with PCB",
+            False,
+        )
+        self.assertEqual(text.count("[View course]("), 6)
+        for url in links:
+            self.assertIn(f"[View course]({url})", text)
+
+    def test_bpharm_section_does_not_show_apply_now(self):
+        course_url = dict((name, url) for _, name, url in qe.COURSE_LINKS)["B.Pharm."]
+        admissions_url = "https://admissions.srhu.edu.in/"
+        context = f"B.Pharm. Four years {course_url} {admissions_url}"
+        text = qe._model_section(
+            {
+                "title": "B.Pharm.",
+                "facts": [{"label": "B.Pharm.", "value": "Four years"}],
+                "link_label": "Apply now",
+                "link_url": admissions_url,
+            },
+            context,
+            "Tell me about B.Pharm.",
+            False,
+        )
+        self.assertIn(f"[View course]({course_url})", text)
+        self.assertNotIn("[Apply now](", text)
+
+
 class TestScholarshipAnswers(unittest.TestCase):
     def test_merit_ug_85(self):
         obj = {**SRHU, "scholarship_ids": ["merit-ug-2"]}

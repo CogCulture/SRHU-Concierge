@@ -328,9 +328,8 @@ _APP_CSS = f"""
   }}
 
   /* ── Main App Shell Card ───────────────────── */
-  /* A fixed height turns the shell into a real viewport: header and composer are
-     flex items that never shrink, and shell_scroll is the one flex item that can
-     shrink, so the composer stays pinned instead of being pushed down. */
+  /* A fixed height turns the shell into a real viewport: the scroll area can
+     shrink, while the composer stays pinned at the bottom. */
   .st-key-srhu_shell {{
     display: flex !important;
     flex-direction: column !important;
@@ -352,9 +351,6 @@ _APP_CSS = f"""
   /* The shell's real flex children are Streamlit's element-container wrappers,
      NOT the st-key elements inside them. flex-grow has to go on the WRAPPER, one
      level up; :has() targets each wrapper by the st-key child it contains. */
-  .st-key-srhu_shell > div:has(.st-key-srhu_header) {{
-    flex: 0 0 auto !important;
-  }}
   .st-key-srhu_shell > div:has(.st-key-shell_scroll) {{
     flex: 1 1 auto !important;
     min-height: 0 !important;
@@ -367,6 +363,11 @@ _APP_CSS = f"""
     flex: 1 1 auto !important;
     min-height: 0 !important;
     overflow-y: auto !important;
+  }}
+  .st-key-shell_scroll > div:has(.st-key-srhu_header) {{
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 30 !important;
   }}
 
   @media (max-width: 540px) {{
@@ -1246,11 +1247,10 @@ def render_bottom_ask_bar():
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 with st.container(key="srhu_shell"):
 
-    render_header(st.session_state.view)
-
     scroll = st.container(key="shell_scroll")
 
     with scroll:
+        render_header(st.session_state.view)
         home_slot = st.empty()
         domain_slot = st.empty()
         answer_slot = st.empty()
@@ -1279,10 +1279,10 @@ with st.container(key="srhu_shell"):
                         st.session_state.view = "domain"
                         st.rerun()
 
-            st.html(
-                '<p class="srhu-grid-note">Based on srhu.edu.in and the 2027 brochures. '
-                'Confirm fees and dates with admissions.</p>'
-            )
+            # st.html(
+            #     '<p class="srhu-grid-note">Based on srhu.edu.in and the 2027 brochures. '
+            #     'Confirm fees and dates with admissions.</p>'
+            # )
 
     # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     # VIEW 2: Domain
